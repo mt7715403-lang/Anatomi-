@@ -5,86 +5,59 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Spor Anatomisi Sınav Portalı</title>
     <style>
-        :root {
-            --bg: #0f172a;
-            --card: #1e293b;
-            --accent: #38bdf8;
-            --text: #f8fafc;
-            --muted: #94a3b8;
-            --success: #22c55e;
-            --danger: #ef4444;
-        }
+        :root { --bg: #0f172a; --card: #1e293b; --accent: #38bdf8; --text: #f8fafc; --muted: #94a3b8; --success: #22c55e; --danger: #ef4444; }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body { background-color: var(--bg); color: var(--text); padding: 16px; max-width: 850px; margin: 0 auto; }
         header { text-align: center; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid #334155; }
         header h1 { color: var(--accent); font-size: 1.6rem; margin-bottom: 4px; }
         header p { color: var(--muted); font-size: 0.88rem; }
-        
         .tabs { display: flex; gap: 8px; margin-bottom: 18px; justify-content: center; flex-wrap: wrap; }
-        .tab-btn { background: var(--card); color: var(--text); border: 1px solid #334155; padding: 9px 14px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.85rem; transition: 0.2s; }
+        .tab-btn { background: var(--card); color: var(--text); border: 1px solid #334155; padding: 9px 14px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.85rem; }
         .tab-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
-        
         .section { display: none; }
         .section.active { display: block; }
-
         input[type="text"], textarea { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #334155; background: var(--card); color: var(--text); margin-bottom: 14px; font-size: 0.95rem; }
-        
         .item-card { background: var(--card); padding: 15px; border-radius: 10px; margin-bottom: 12px; border-left: 4px solid var(--accent); }
         .item-card h3 { color: var(--accent); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; font-size: 1.05rem; }
         .item-card span.tag { font-size: 0.72rem; background: #334155; padding: 3px 8px; border-radius: 5px; color: #e2e8f0; }
         .item-card p { font-size: 0.9rem; line-height: 1.5; color: #cbd5e1; margin-top: 4px; }
-
-        /* Flashcard */
-        .flashcard-box { perspective: 1000px; margin: 15px auto; max-width: 500px; }
-        .flashcard { background: var(--card); border: 2px solid var(--accent); border-radius: 15px; padding: 35px 20px; text-align: center; cursor: pointer; min-height: 220px; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: transform 0.15s; }
-        .flashcard:active { transform: scale(0.98); }
+        .flashcard-box { margin: 15px auto; max-width: 500px; }
+        .flashcard { background: var(--card); border: 2px solid var(--accent); border-radius: 15px; padding: 35px 20px; text-align: center; cursor: pointer; min-height: 220px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
         .flashcard h2 { font-size: 1.4rem; color: var(--accent); margin-bottom: 10px; }
         .flashcard p { font-size: 1.05rem; color: var(--text); line-height: 1.4; }
         .hint { font-size: 0.78rem; color: var(--muted); margin-top: 16px; }
         .fc-controls { display: flex; justify-content: center; gap: 12px; margin-top: 14px; }
-        
-        /* Quiz */
         .quiz-box { background: var(--card); padding: 20px; border-radius: 12px; border: 1px solid #334155; }
         .quiz-stats { display: flex; justify-content: space-between; margin-bottom: 15px; font-size: 0.9rem; color: var(--muted); font-weight: bold; }
-        .quiz-q { font-size: 1.15rem; margin-bottom: 16px; color: var(--text); line-height: 1.4; }
-        .option-btn { display: block; width: 100%; text-align: left; background: #0f172a; color: var(--text); border: 1px solid #334155; padding: 12px 15px; border-radius: 8px; margin-bottom: 10px; cursor: pointer; font-size: 0.95rem; transition: 0.2s; }
-        .option-btn:hover { border-color: var(--accent); }
+        .quiz-q { font-size: 1.1rem; margin-bottom: 16px; color: var(--text); line-height: 1.5; white-space: pre-line; }
+        .option-btn { display: block; width: 100%; text-align: left; background: #0f172a; color: var(--text); border: 1px solid #334155; padding: 12px 15px; border-radius: 8px; margin-bottom: 10px; cursor: pointer; font-size: 0.95rem; }
         .option-btn.correct { background: rgba(34, 197, 94, 0.2); border-color: var(--success); color: #86efac; }
         .option-btn.wrong { background: rgba(239, 68, 68, 0.2); border-color: var(--danger); color: #fca5a5; }
-        
         .btn { background: var(--accent); color: #0f172a; border: none; padding: 10px 18px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.9rem; }
         .note-item { background: var(--card); padding: 12px; border-radius: 8px; margin-top: 10px; display: flex; justify-content: space-between; align-items: center; }
         .del-btn { background: var(--danger); color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 0.8rem; }
     </style>
 </head>
 <body>
-
 <header>
     <h1>💪 Spor Anatomisi Sınav Asistanı</h1>
-    <p>Anatomik Terimler, Kas Analizi, Sınav Kartları ve Test</p>
+    <p>Anatomik Terimler, Kas Analizi, Sınav Kartları ve Tam Kapsamlı Test</p>
 </header>
-
 <div class="tabs">
     <button class="tab-btn active" onclick="showTab('terimler', this)">🔄 Terimler & Hareketler</button>
     <button class="tab-btn" onclick="showTab('rehber', this)">💪 Kas & Kemik Rehberi</button>
     <button class="tab-btn" onclick="showTab('kartlar', this)">🗂️ Ezber Kartları</button>
-    <button class="tab-btn" onclick="showTab('quiz', this)">⏱️ Sınav Testi</button>
+    <button class="tab-btn" onclick="showTab('quiz', this)">⏱️ Sınav Testi (21 Soru)</button>
     <button class="tab-btn" onclick="showTab('notlar', this)">📝 Notlarım</button>
 </div>
-
-<!-- 1. BÖLÜM: ANATOMİK TERİMLER & HAREKETLER -->
 <div id="terimler" class="section active">
-    <input type="text" id="termSearch" onkeyup="filterTerms()" placeholder="Yön veya hareket ara (Örn: Fleksiyon, Anterior, Supinasyon, Sagittal)...">
+    <input type="text" id="termSearch" onkeyup="filterTerms()" placeholder="Yön veya hareket ara (Örn: Fleksiyon, Anterior, Supinasyon)...">
     <div id="termList"></div>
 </div>
-
-<!-- 2. BÖLÜM: KAS & KEMİK REHBERİ -->
 <div id="rehber" class="section">
     <input type="text" id="searchInput" onkeyup="filterMuscles()" placeholder="Kas, kemik veya egzersiz ara (Örn: Squat, Femur, Biceps)...">
     <div id="muscleList"></div>
 </div>
-
-<!-- 3. BÖLÜM: FLASHCARD -->
 <div id="kartlar" class="section">
     <div class="flashcard-box">
         <div class="flashcard" onclick="flipCard()">
@@ -98,12 +71,10 @@
         </div>
     </div>
 </div>
-
-<!-- 4. BÖLÜM: QUIZ -->
 <div id="quiz" class="section">
     <div class="quiz-box">
         <div class="quiz-stats">
-            <span id="q-progress">Soru: 1</span>
+            <span id="q-progress">Soru: 1 / 21</span>
             <span id="q-score">Doğru: 0 | Yanlış: 0</span>
         </div>
         <div class="quiz-q" id="quizQuestion">Soru yükleniyor...</div>
@@ -111,14 +82,11 @@
         <button class="btn" id="nextQBtn" style="display:none; margin-top:10px;" onclick="loadQuestion()">Sonraki Soru ➡️</button>
     </div>
 </div>
-
-<!-- 5. BÖLÜM: NOTLAR -->
 <div id="notlar" class="section">
     <textarea id="noteInput" rows="3" placeholder="Hocanın sınavda çıkar dediği notları buraya kaydet..."></textarea>
     <button class="btn" onclick="addNote()">Notu Kaydet</button>
     <div id="noteList"></div>
 </div>
-
 <script>
     const terms = [
         { name: "Anterior / Posterior", cat: "Yön Terimi", desc: "Anterior: Vücudun ön tarafı (Ventral). Posterior: Vücudun arka tarafı (Dorsal)." },
@@ -133,7 +101,6 @@
         { name: "Frontal (Koronal) Düzlem", cat: "Anatomik Düzlem", desc: "Vücudu ön ve arka olarak ikiye böler. Abduksiyon ve adduksiyon hareketleri bu düzlemde yapılır." },
         { name: "Transvers (Horizontal) Düzlem", cat: "Anatomik Düzlem", desc: "Vücudu üst ve alt olarak ikiye böler. Rotasyon (dönme) hareketleri bu düzlemde gerçekleşir." }
     ];
-
     const muscles = [
         { name: "Quadriceps Femoris", region: "Kas - Ön Bacak", detail: "Origo: Pelvis ve Femur | Insertio: Tibia", action: "Diz eklemine ekstansiyon, kalçaya fleksiyon yaptırır. (Squat, Leg Press)" },
         { name: "Hamstring Grubu", region: "Kas - Arka Bacak", detail: "Biceps Femoris, Semitendinosus, Semimembranosus", action: "Diz eklemine fleksiyon, kalçaya ekstansiyon yaptırır. (Deadlift, Leg Curl)" },
@@ -146,120 +113,49 @@
         { name: "Humerus & Scapula", region: "Kemik - Üst Ekstremite", detail: "Humerus: Üst kol kemiği. Scapula: Kürek kemiği.", action: "Omuz eklemini (Art. humeri) oluşturarak geniş hareket açısı sağlar." },
         { name: "Clavicula & Sternum", region: "Kemik - Gövde", detail: "Clavicula: Köprücük kemiği. Sternum: Göğüs kemiği.", action: "Üst ekstremiteyi gövde iskeletine bağlar ve göğüs kafesini korur." }
     ];
-
-    const quizData = [
-        { q: "Vücut orta hattından uzaklaşma hareketine ne ad verilir?", options: ["Adduksiyon", "Abduksiyon", "Fleksiyon", "Pronasyon"], ans: 1 },
-        { q: "Avuç içinin yukarı bakacak şekilde döndürülmesi hareketi hangisidir?", options: ["Pronasyon", "İnversiyon", "Supinasyon", "Ekstansiyon"], ans: 2 },
-        { q: "Fleksiyon ve ekstansiyon hareketleri hangi anatomik düzlemde gerçekleşir?", options: ["Frontal Düzlem", "Transvers Düzlem", "Sagittal Düzlem", "Horizontal Düzlem"], ans: 2 },
-        { q: "Diz eklemine ekstansiyon yaptıran temel ön bacak kas grubu hangisidir?", options: ["Hamstring", "Gastrocnemius", "Quadriceps Femoris", "Soleus"], ans: 2 },
-        { q: "Gövdeye veya başlangıç noktasına daha yakın olan yapıyı ifade eden terim hangisidir?", options: ["Distal", "Lateral", "Inferior", "Proksimal"], ans: 3 },
-        { q: "Barfiks (Pull-up) hareketinde aktif çalışan en geniş sırt kası hangisidir?", options: ["Pectoralis Major", "Latissimus Dorsi", "Deltoideus", "Triceps Brachii"], ans: 1 },
-        { q: "Vücudun en uzun ve en güçlü kemiği hangisidir?", options: ["Tibia", "Humerus", "Femur", "Radius"], ans: 2 },
-        { q: "Ayak tabanının içe doğru dönmesi hareketine ne denir?", options: ["Eversiyon", "İnversiyon", "Dorsifleksiyon", "Abduksiyon"], ans: 1 }
-    ];
-
-    function renderTerms(data) {
-        document.getElementById('termList').innerHTML = data.map(t => `
-            <div class="item-card">
-                <h3>${t.name} <span class="tag">${t.cat}</span></h3>
-                <p>${t.desc}</p>
-            </div>
-        `).join('');
-    }
-
-    function filterTerms() {
-        const q = document.getElementById('termSearch').value.toLowerCase();
-        renderTerms(terms.filter(t => t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || t.cat.toLowerCase().includes(q)));
-    }
-
-    function renderMuscles(data) {
-        document.getElementById('muscleList').innerHTML = data.map(m => `
-            <div class="item-card">
-                <h3>${m.name} <span class="tag">${m.region}</span></h3>
-                <p><strong>Yapı / Bağlantı:</strong> ${m.detail}</p>
-                <p><strong>Görevi & Spor Analizi:</strong> ${m.action}</p>
-            </div>
-        `).join('');
-    }
-
-    function filterMuscles() {
-        const q = document.getElementById('searchInput').value.toLowerCase();
-        renderMuscles(muscles.filter(m => m.name.toLowerCase().includes(q) || m.region.toLowerCase().includes(q) || m.action.toLowerCase().includes(q) || m.detail.toLowerCase().includes(q)));
-    }
-
+    function renderTerms(data) { document.getElementById('termList').innerHTML = data.map(t => `<div class="item-card"><h3>${t.name} <span class="tag">${t.cat}</span></h3><p>${t.desc}</p></div>`).join(''); }
+    function filterTerms() { const q = document.getElementById('termSearch').value.toLowerCase(); renderTerms(terms.filter(t => t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || t.cat.toLowerCase().includes(q))); }
+    function renderMuscles(data) { document.getElementById('muscleList').innerHTML = data.map(m => `<div class="item-card"><h3>${m.name} <span class="tag">${m.region}</span></h3><p><strong>Yapı:</strong> ${m.detail}</p><p><strong>Görevi:</strong> ${m.action}</p></div>`).join(''); }
+    function filterMuscles() { const q = document.getElementById('searchInput').value.toLowerCase(); renderMuscles(muscles.filter(m => m.name.toLowerCase().includes(q) || m.region.toLowerCase().includes(q) || m.action.toLowerCase().includes(q) || m.detail.toLowerCase().includes(q))); }
     const allCards = [...terms.map(t => ({ front: t.name, sub: t.cat, back: t.desc })), ...muscles.map(m => ({ front: m.name, sub: m.region, back: m.action }))];
     let currentCard = 0, isFlipped = false;
-
-    function updateCard() {
-        const c = allCards[currentCard];
-        document.getElementById('fc-title').innerText = c.front;
-        document.getElementById('fc-desc').innerText = isFlipped ? c.back : `[${c.sub}] - Cevabı görmek için dokun`;
-    }
+    function updateCard() { const c = allCards[currentCard]; document.getElementById('fc-title').innerText = c.front; document.getElementById('fc-desc').innerText = isFlipped ? c.back : `[${c.sub}] - Cevabı görmek için dokun`; }
     function flipCard() { isFlipped = !isFlipped; updateCard(); }
     function nextCard() { currentCard = (currentCard + 1) % allCards.length; isFlipped = false; updateCard(); }
     function prevCard() { currentCard = (currentCard - 1 + allCards.length) % allCards.length; isFlipped = false; updateCard(); }
-
-    let qIndex = 0, correctCount = 0, wrongCount = 0, answered = false;
-
+    let quizPool = [], currentQ = null, qIndex = 0, correctCount = 0, wrongCount = 0, answered = false;
+    function buildQuizPool() {
+        const allItems = [...terms.map(t => ({ name: t.name, desc: t.desc, type: t.cat })), ...muscles.map(m => ({ name: m.name, desc: m.action, type: m.region }))];
+        quizPool = allItems.sort(() => Math.random() - 0.5);
+    }
     function loadQuestion() {
+        if (quizPool.length === 0 || qIndex >= quizPool.length) { buildQuizPool(); qIndex = 0; }
         answered = false;
         document.getElementById('nextQBtn').style.display = 'none';
-        const item = quizData[qIndex % quizData.length];
-        document.getElementById('q-progress').innerText = `Soru: ${qIndex + 1} / ${quizData.length}`;
-        document.getElementById('quizQuestion').innerText = item.q;
-        document.getElementById('quizOptions').innerHTML = item.options.map((opt, idx) => `<button class="option-btn" onclick="checkAnswer(${idx}, this)">${opt}</button>`).join('');
+        const target = quizPool[qIndex];
+        const allItems = [...terms.map(t => ({ name: t.name })), ...muscles.map(m => ({ name: m.name }))];
+        const wrongOptions = allItems.filter(item => item.name !== target.name).sort(() => Math.random() - 0.5).slice(0, 3).map(item => item.name);
+        const options = [...wrongOptions, target.name].sort(() => Math.random() - 0.5);
+        currentQ = { q: `[${target.type}] Aşağıdakilerden hangisinin açıklamasıdır?\n"${target.desc}"`, options: options, ans: options.indexOf(target.name) };
+        document.getElementById('q-progress').innerText = `Soru: ${qIndex + 1} / ${quizPool.length}`;
+        document.getElementById('quizQuestion').innerText = currentQ.q;
+        document.getElementById('quizOptions').innerHTML = currentQ.options.map((opt, idx) => `<button class="option-btn" onclick="checkAnswer(${idx}, this)">${opt}</button>`).join('');
     }
-
     function checkAnswer(selected, btn) {
         if (answered) return;
         answered = true;
-        const item = quizData[qIndex % quizData.length];
         const buttons = document.querySelectorAll('.option-btn');
-        if (selected === item.ans) {
-            btn.classList.add('correct');
-            correctCount++;
-        } else {
-            btn.classList.add('wrong');
-            buttons[item.ans].classList.add('correct');
-            wrongCount++;
-        }
+        if (selected === currentQ.ans) { btn.classList.add('correct'); correctCount++; }
+        else { btn.classList.add('wrong'); buttons[currentQ.ans].classList.add('correct'); wrongCount++; }
         document.getElementById('q-score').innerText = `Doğru: ${correctCount} | Yanlış: ${wrongCount}`;
         qIndex++;
         document.getElementById('nextQBtn').style.display = 'inline-block';
     }
-
-    function loadNotes() {
-        const notes = JSON.parse(localStorage.getItem('anatomiNotlar') || '[]');
-        document.getElementById('noteList').innerHTML = notes.map((n, i) => `<div class="note-item"><span>${n}</span><button class="del-btn" onclick="deleteNote(${i})">Sil</button></div>`).join('');
-    }
-    function addNote() {
-        const input = document.getElementById('noteInput');
-        if (!input.value.trim()) return;
-        const notes = JSON.parse(localStorage.getItem('anatomiNotlar') || '[]');
-        notes.push(input.value.trim());
-        localStorage.setItem('anatomiNotlar', JSON.stringify(notes));
-        input.value = '';
-        loadNotes();
-    }
-    function deleteNote(i) {
-        const notes = JSON.parse(localStorage.getItem('anatomiNotlar') || '[]');
-        notes.splice(i, 1);
-        localStorage.setItem('anatomiNotlar', JSON.stringify(notes));
-        loadNotes();
-    }
-
-    function showTab(tabId, btn) {
-        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.getElementById(tabId).classList.add('active');
-        btn.classList.add('active');
-    }
-
-    renderTerms(terms);
-    renderMuscles(muscles);
-    updateCard();
-    loadQuestion();
-    loadNotes();
+    function loadNotes() { const notes = JSON.parse(localStorage.getItem('anatomiNotlar') || '[]'); document.getElementById('noteList').innerHTML = notes.map((n, i) => `<div class="note-item"><span>${n}</span><button class="del-btn" onclick="deleteNote(${i})">Sil</button></div>`).join(''); }
+    function addNote() { const input = document.getElementById('noteInput'); if (!input.value.trim()) return; const notes = JSON.parse(localStorage.getItem('anatomiNotlar') || '[]'); notes.push(input.value.trim()); localStorage.setItem('anatomiNotlar', JSON.stringify(notes)); input.value = ''; loadNotes(); }
+    function deleteNote(i) { const notes = JSON.parse(localStorage.getItem('anatomiNotlar') || '[]'); notes.splice(i, 1); localStorage.setItem('anatomiNotlar', JSON.stringify(notes)); loadNotes(); }
+    function showTab(tabId, btn) { document.querySelectorAll('.section').forEach(s => s.classList.remove('active')); document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active')); document.getElementById(tabId).classList.add('active'); btn.classList.add('active'); }
+    renderTerms(terms); renderMuscles(muscles); updateCard(); loadQuestion(); loadNotes();
 </script>
 </body>
 </html>
