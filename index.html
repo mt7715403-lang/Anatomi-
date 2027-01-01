@@ -293,73 +293,42 @@
         { name: "Arter (Atardamar) / Ven (Toplardamar)", cat: "Dolaşım", desc: "Arterler kanı kalpten dokulara taşır (kırmızı); Venler kanı kalbe geri getirir (mavi)." }
     ];
     const muscles = pinPoints.map(p => ({ name: p.name, region: p.type, action: p.desc }));
-        { id: 5, x: 152, y: 68, name: "Arteria Carotis (Şah Damarı)", type: "Damar", desc: "Kalpten çıkan oksijenli kanı beyne taşıyan ana boyun atardamarı." },
-        { id: 6, x: 168, y: 70, name: "Vena Jugularis", type: "Damar", desc: "Baş ve boyun bölgesindeki kanı kalbe geri döndüren ana toplardamar." },
-        { id: 7, x: 125, y: 82, name: "Clavicula (Köprücük Kemiği)", type: "İskelet", desc: "Üst ekstremiteyi gövdeye bağlayan ve en sık kırılan S şeklindeki kemik." },
-        { id: 8, x: 160, y: 92, name: "Manubrium Sterni (Göğüs Kemiği Üstü)", type: "İskelet", desc: "Sternumun üst parçası; köprücük kemiği ve 1. kaburga buraya bağlanır." },
-        { id: 9, x: 112, y: 102, name: "Deltoideus (Omuz Kası)", type: "Kas", desc: "Omuza şeklini veren 3 parçalı kastır; kola abduksiyon yaptırır." },
-        { id: 10, x: 132, y: 108, name: "Pectoralis Major (Göğüs Kası)", type: "Kas", desc: "Kola adduksiyon, iç rotasyon ve fleksiyon yaptıran büyük göğüs kası." },
-        { id: 11, x: 170, y: 114, name: "Cor (Kalp) & Arcus Aortae", type: "Organ/Damar", desc: "Vücuda kan pompalayan kaslı organ ve en büyük ana atardamar kemeri." },
-        { id: 12, x: 185, y: 118, name: "Pulmo (Akciğerler)", type: "Organ", desc: "Göğüs kafesi içinde gaz değişimini (O2-CO2) sağlayan temel solunum organı." },
-        { id: 13, x: 198, y: 126, name: "Costae (Kaburgalar)", type: "İskelet", desc: "12 çift kemikten oluşan ve göğüs boşluğu organlarını koruyan kafes." },
-        { id: 14, x: 96, y: 125, name: "Humerus & Arteria Brachialis", type: "İskelet/Damar", desc: "Üst kol kemiği ve tansiyon ölçümünde kullanılan ana kol atardamarı." },
-        { id: 15, x: 86, y: 138, name: "Biceps Brachii (Pazu Kası)", type: "Kas", desc: "Ön kola fleksiyon ve supinasyon yaptıran iki başlı ön kol kası." },
-        { id: 16, x: 228, y: 115, name: "Plexus Brachialis (Kol Sinir Ağı)", type: "Sinir", desc: "Boyun omurlarından çıkıp omuz, kol ve ele giden ana sinir demeti." },
-        { id: 17, x: 146, y: 148, name: "Hepar (Karaciğer)", type: "Organ", desc: "Vücudun en büyük iç organı; glikojen depolama ve metabolizma merkezi." },
-        { id: 18, x: 174, y: 154, name: "Gaster (Mide)", type: "Organ", desc: "Diyaframın altında yer alan ve besinlerin mekanik/kimyasal sindirimini yapan organ." },
-        { id: 19, x: 160, y: 162, name: "Columna Vertebralis (Omurga)", type: "İskelet/Sinir", desc: "33-34 omurdan oluşan ve içinden omurilik (Medulla Spinalis) geçen ana eksen." },
-        { id: 20, x: 143, y: 168, name: "Ren (Böbrekler)", type: "Organ", desc: "Kanı süzerek sıvı-elektrolit dengesini ve idrar üretimini sağlayan organ." },
-        { id: 21, x: 74, y: 198, name: "Radius & Arteria Radialis", type: "İskelet/Damar", desc: "Ön kolun dış yan kemiği ve bilekten nabız alınan ana atardamar." },
-        { id: 22, x: 242, y: 198, name: "Ulna (Dirsek Kemiği)", type: "İskelet", desc: "Ön kolun iç yanında (serçe parmak tarafında) bulunan uzun kemik." },
-        { id: 23, x: 160, y: 190, name: "İntestinum (İnce & Kalın Bağırsaklar)", type: "Organ", desc: "Karın boşluğunda besin ve su emilimini gerçekleştiren sindirim kanalı." },
-        { id: 24, x: 136, y: 216, name: "Pelvis / Os Coxae (Leğen Kemiği)", type: "İskelet", desc: "İlium, İschium ve Pubis kemiklerinin birleşmesiyle oluşan kalça çatısı." },
-        { id: 25, x: 56, y: 254, name: "Metacarpals & Phalanges (El Kemikleri)", type: "İskelet", desc: "El tarak kemikleri ve el parmak kemikleri." },
-        { id: 26, x: 264, y: 254, name: "Nervus Medianus & Ulnaris", type: "Sinir", desc: "El parmaklarının hareketini ve duyusunu sağlayan uç sinir dalları." },
-        { id: 27, x: 129, y: 270, name: "Arteria Femoralis", type: "Damar", desc: "Kasık bölgesinden uyluğa inen bacağın en büyük ana atardamarı." },
-        { id: 28, x: 118, y: 280, name: "Quadriceps Femoris", type: "Kas", desc: "Diz eklemine ekstansiyon yaptıran 4 başlı ön uyluk kas grubu." },
-        { id: 29, x: 191, y: 280, name: "Femur (Uyluk Kemiği)", type: "İskelet", desc: "İnsan vücudunun en uzun, en ağır ve en dayanıklı kemiği." },
-        { id: 30, x: 185, y: 295, name: "Nervus Ischiadicus (Siyatik Siniri)", type: "Sinir", desc: "İnsan vücudunun en kalın ve en uzun sinir hattı." },
-        { id: 31, x: 128, y: 336, name: "Patella (Diz Kapağı)", type: "İskelet", desc: "Diz eklemini koruyan en büyük susamsı (sesamoid) kemik." },
-        { id: 32, x: 192, y: 338, name: "Articulatio Genus (Diz Eklemi)", type: "İskelet", desc: "Femur, Tibia ve Patella arasında yer alan vücudun en büyük eklemi." },
-        { id: 33, x: 128, y: 385, name: "Tibia (Kaval Kemiği)", type: "İskelet", desc: "Alt bacağın iç yanında bulunan ana yük taşıyıcı kemik." },
-        { id: 34, x: 117, y: 388, name: "Fibula (Kamış Kemiği)", type: "İskelet", desc: "Alt bacağın dış yanında yer alan ince destek ve kas tutunma kemiği." },
-        { id: 35, x: 190, y: 395, name: "Vena Saphena Magna", type: "Damar", desc: "Ayaktan kasığa kadar uzanan vücudun en uzun yüzeysel toplardamarı." },
-        { id: 36, x: 205, y: 395, name: "Tibialis Anterior", type: "Kas", desc: "Ayak bileğine dorsifleksiyon (ayağı yukarı çekme) yaptıran ön bacak kası." },
-        { id: 37, x: 128, y: 444, name: "Tarsals & Calcaneus (Ayak Bileği)", type: "İskelet", desc: "Ayak bileği kemikleri ve Aşil tendonunun bağlandığı topuk kemiği." },
-        { id: 38, x: 118, y: 462, name: "Metatarsals & Phalanges (Ayak Parmakları)", type: "İskelet", desc: "Yürüme ve sıçramada denge sağlayan ayak tarak ve parmak kemikleri." }
-    ];
-    function toggleLayer(layerId, btn) { const el = document.getElementById(layerId); const isHidden = el.style.display === 'none'; el.style.display = isHidden ? 'inline' : 'none'; btn.classList.toggle('on', isHidden); }
-    let pinMode = 'quiz', currentPinTarget = null, pinAnswered = false, pinCorrect = 0, pinWrong = 0;
-    function setPinMode(mode) { pinMode = mode; document.getElementById('modeQuizBtn').classList.toggle('active', mode === 'quiz'); document.getElementById('modeExploreBtn').classList.toggle('active', mode === 'explore'); renderPins(); }
-    function renderPins() {
-        const layer = document.getElementById('pinLayer'), area = document.getElementById('pinInteractionArea');
-        if (pinMode === 'explore') {
-            layer.innerHTML = pinPoints.map(p => `<g class="pin-dot" onclick="inspectPin(${p.id})"><circle cx="${p.x}" cy="${p.y}" r="6.5" fill="#38bdf8" stroke="#060911" stroke-width="1.5"/><text x="${p.x}" y="${p.y + 2.8}" text-anchor="middle" fill="#060911" font-size="7.5" font-weight="bold">${p.id}</text></g>`).join('');
-            area.innerHTML = `<p style="color:var(--muted); font-size:0.85rem;">👆 Tepeden tırnağa 38 anatomik noktaya dokunarak incele veya üstteki butonlarla katmanları aç/kapat.</p>`;
-        } else {
-            pinAnswered = false; currentPinTarget = pinPoints[Math.floor(Math.random() * pinPoints.length)];
-            layer.innerHTML = pinPoints.map(p => p.id === currentPinTarget.id ? `<circle cx="${p.x}" cy="${p.y}" r="7.5" class="pin-target"/>` : `<circle cx="${p.x}" cy="${p.y}" r="2.8" fill="#38bdf8" opacity="0.35"/>`).join('');
-            const wrong = pinPoints.filter(p => p.id !== currentPinTarget.id).sort(() => Math.random() - 0.5).slice(0, 3);
-            const opts = [...wrong, currentPinTarget].sort(() => Math.random() - 0.5);
-            area.innerHTML = `<div style="font-size:0.82rem; color:var(--warn); margin-bottom:5px; font-weight:bold;">Doğru: ${pinCorrect} | Yanlış: ${pinWrong}</div><div style="font-size:0.98rem; margin-bottom:9px; font-weight:bold;">🎯 Atlas üzerinde yanıp sönen yapı (${currentPinTarget.type}) hangisidir?</div>${opts.map(o => `<button class="option-btn" onclick="checkPinAnswer(${o.id}, this)">${o.name}</button>`).join('')}<button class="btn" id="nextPinBtn" style="display:none; margin-top:6px;" onclick="renderPins()">Sonraki İşaret ➡️</button>`;
-        }
+            function renderTerms(data) { document.getElementById('termList').innerHTML = data.map(t => `<div class="item-card"><h3>${t.name} <span class="tag">${t.cat}</span></h3><p>${t.desc}</p></div>`).join(''); }
+    function filterTerms() { const q = document.getElementById('termSearch').value.toLowerCase(); renderTerms(terms.filter(t => t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q))); }
+    function renderMuscles(data) { document.getElementById('muscleList').innerHTML = data.map(m => `<div class="item-card"><h3>${m.name} <span class="tag">${m.region}</span></h3><p>${m.action}</p></div>`).join(''); }
+    function filterMuscles() { const q = document.getElementById('searchInput').value.toLowerCase(); renderMuscles(muscles.filter(m => m.name.toLowerCase().includes(q) || m.action.toLowerCase().includes(q))); }
+    const allCards = [...terms.map(t => ({ front: t.name, sub: t.cat, back: t.desc })), ...muscles.map(m => ({ front: m.name, sub: m.region, back: m.action }))];
+    let currentCard = 0, isFlipped = false;
+    function updateCard() { const c = allCards[currentCard]; document.getElementById('fc-title').innerText = c.front; document.getElementById('fc-desc').innerText = isFlipped ? c.back : `[${c.sub}] - Cevabı görmek için dokun`; }
+    function flipCard() { isFlipped = !isFlipped; updateCard(); }
+    function nextCard() { currentCard = (currentCard + 1) % allCards.length; isFlipped = false; updateCard(); }
+    function prevCard() { currentCard = (currentCard - 1 + allCards.length) % allCards.length; isFlipped = false; updateCard(); }
+    let quizPool = [], currentQ = null, qIndex = 0, correctCount = 0, wrongCount = 0, answered = false;
+    function buildQuizPool() { quizPool = [...terms.map(t => ({ name: t.name, desc: t.desc, type: t.cat })), ...muscles.map(m => ({ name: m.name, desc: m.action, type: m.region }))].sort(() => Math.random() - 0.5); }
+    function loadQuestion() {
+        if (quizPool.length === 0 || qIndex >= quizPool.length) { buildQuizPool(); qIndex = 0; }
+        answered = false; document.getElementById('nextQBtn').style.display = 'none';
+        const target = quizPool[qIndex], allItems = [...terms, ...muscles];
+        const wrongOptions = allItems.filter(i => i.name !== target.name).sort(() => Math.random() - 0.5).slice(0, 3).map(i => i.name);
+        const options = [...wrongOptions, target.name].sort(() => Math.random() - 0.5);
+        currentQ = { q: `[${target.type}] Hangisinin açıklamasıdır?\n"${target.desc}"`, options: options, ans: options.indexOf(target.name) };
+        document.getElementById('q-progress').innerText = `Soru: ${qIndex + 1} / ${quizPool.length}`;
+        document.getElementById('quizQuestion').innerText = currentQ.q;
+        document.getElementById('quizOptions').innerHTML = currentQ.options.map((opt, idx) => `<button class="option-btn" onclick="checkAnswer(${idx}, this)">${opt}</button>`).join('');
     }
-    function inspectPin(id) { const p = pinPoints.find(i => i.id === id); document.getElementById('pinInteractionArea').innerHTML = `<div class="item-card" style="text-align:left;"><h3>#${p.id} ${p.name} <span class="tag">${p.type}</span></h3><p>${p.desc}</p></div>`; }
-    function checkPinAnswer(selectedId, btn) {
-        if (pinAnswered) return; pinAnswered = true;
-        const buttons = document.querySelectorAll('#pinInteractionArea .option-btn');
-        if (selectedId === currentPinTarget.id) { btn.classList.add('correct'); pinCorrect++; }
-        else { btn.classList.add('wrong'); buttons.forEach(b => { if (b.innerText === currentPinTarget.name) b.classList.add('correct'); }); pinWrong++; }
-        document.getElementById('nextPinBtn').style.display = 'inline-block';
+    function checkAnswer(selected, btn) {
+        if (answered) return; answered = true;
+        const buttons = document.querySelectorAll('#quizOptions .option-btn');
+        if (selected === currentQ.ans) { btn.classList.add('correct'); correctCount++; }
+        else { btn.classList.add('wrong'); buttons[currentQ.ans].classList.add('correct'); wrongCount++; }
+        document.getElementById('q-score').innerText = `Doğru: ${correctCount} | Yanlış: ${wrongCount}`;
+        qIndex++; document.getElementById('nextQBtn').style.display = 'inline-block';
     }
-    const terms = [
-        { name: "Anterior / Posterior", cat: "Yön Terimi", desc: "Anterior: Vücudun ön tarafı. Posterior: Vücudun arka tarafı." },
-        { name: "Superior / Inferior", cat: "Yön Terimi", desc: "Superior: Üstte, başa yakın. Inferior: Altta, ayaklara yakın." },
-        { name: "Medial / Lateral", cat: "Yön Terimi", desc: "Medial: Orta hatta yakın (iç yan). Lateral: Orta hattan uzak (dış yan)." },
-        { name: "Proksimal / Distal", cat: "Yön Terimi", desc: "Proksimal: Gövdeye yakın. Distal: Gövdeden uzak." },
-        { name: "Fleksiyon / Ekstansiyon", cat: "Eklem Hareketi", desc: "Fleksiyon: Eklem açısının daralması. Ekstansiyon: Açının genişlemesi." },
-        { name: "Abduksiyon / Adduksiyon", cat: "Eklem Hareketi", desc: "Abduksiyon: Orta hattan uzaklaşma. Adduksiyon: Orta hatta yaklaşma." },
-        { name: "Supinasyon / Pronasyon", cat: "Ön Kol Hareketi", desc: "Supinasyon: Avuç içi yukarı. Pronasyon: Avuç içi aşağı." },
-        { name: "Arter (Atardamar) / Ven (Toplardamar)", cat: "Dolaşım", desc: "Arterler kanı kalpten dokulara taşır (kırmızı); Venler kanı kalbe geri getirir (mavi)." }
-    ];
-    const muscles = pinPoints.map(p => ({ name: p.name, region: p.type, action: p.desc }));
+    function loadNotes() { const notes = JSON.parse(localStorage.getItem('anatomiNotlar') || '[]'); document.getElementById('noteList').innerHTML = notes.map((n, i) => `<div class="note-item"><span>${n}</span><button class="del-btn" onclick="deleteNote(${i})">Sil</button></div>`).join(''); }
+    function addNote() { const input = document.getElementById('noteInput'); if (!input.value.trim()) return; const notes = JSON.parse(localStorage.getItem('anatomiNotlar') || '[]'); notes.push(input.value.trim()); localStorage.setItem('anatomiNotlar', JSON.stringify(notes)); input.value = ''; loadNotes(); }
+    function deleteNote(i) { const notes = JSON.parse(localStorage.getItem('anatomiNotlar') || '[]'); notes.splice(i, 1); localStorage.setItem('anatomiNotlar', JSON.stringify(notes)); loadNotes(); }
+    function showTab(tabId, btn) { document.querySelectorAll('.section').forEach(s => s.classList.remove('active')); document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active')); document.getElementById(tabId).classList.add('active'); btn.classList.add('active'); }
+    renderPins(); renderTerms(terms); renderMuscles(muscles); updateCard(); loadQuestion(); loadNotes();
+</script>
+</body>
+</html>
