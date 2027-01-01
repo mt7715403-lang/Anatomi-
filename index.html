@@ -3,58 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Spor Anatomisi 3D Çift Katmanlı Atlas</title>
+    <title>Spor Anatomisi Tam Kapsamlı 40 Noktalı Tıbbi Atlas</title>
     <style>
-        :root { --bg: #090d16; --card: #131b2e; --accent: #38bdf8; --text: #f8fafc; --muted: #94a3b8; --success: #22c55e; --danger: #ef4444; --warn: #f59e0b; }
+        :root { --bg: #060911; --card: #111827; --accent: #38bdf8; --text: #f8fafc; --muted: #94a3b8; --success: #22c55e; --danger: #ef4444; --warn: #f59e0b; }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: var(--bg); color: var(--text); padding: 12px; max-width: 860px; margin: 0 auto; }
-        header { text-align: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #1e293b; }
-        header h1 { color: var(--accent); font-size: 1.45rem; margin-bottom: 3px; }
-        header p { color: var(--muted); font-size: 0.82rem; }
-        .tabs { display: flex; gap: 6px; margin-bottom: 14px; justify-content: center; flex-wrap: wrap; }
-        .tab-btn { background: var(--card); color: var(--text); border: 1px solid #26334d; padding: 8px 11px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.8rem; }
-        .tab-btn.active { background: var(--accent); color: #090d16; border-color: var(--accent); }
+        body { background-color: var(--bg); color: var(--text); padding: 10px; max-width: 880px; margin: 0 auto; }
+        header { text-align: center; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #1f2937; }
+        header h1 { color: var(--accent); font-size: 1.35rem; margin-bottom: 2px; }
+        header p { color: var(--muted); font-size: 0.78rem; }
+        .tabs { display: flex; gap: 5px; margin-bottom: 12px; justify-content: center; flex-wrap: wrap; }
+        .tab-btn { background: var(--card); color: var(--text); border: 1px solid #1f2937; padding: 7px 10px; border-radius: 7px; cursor: pointer; font-weight: bold; font-size: 0.76rem; }
+        .tab-btn.active { background: var(--accent); color: #060911; border-color: var(--accent); }
         .section { display: none; }
         .section.active { display: block; }
-        input[type="text"], textarea { width: 100%; padding: 11px; border-radius: 8px; border: 1px solid #26334d; background: var(--card); color: var(--text); margin-bottom: 12px; font-size: 0.9rem; }
-        .item-card { background: var(--card); padding: 13px; border-radius: 10px; margin-bottom: 9px; border-left: 4px solid var(--accent); }
-        .item-card h3 { color: var(--accent); margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; font-size: 0.98rem; }
-        .item-card span.tag { font-size: 0.68rem; background: #1e293b; padding: 3px 7px; border-radius: 5px; color: #e2e8f0; }
-        .item-card p { font-size: 0.86rem; line-height: 1.45; color: #cbd5e1; }
-        .pin-layout { display: flex; flex-direction: column; align-items: center; background: var(--card); padding: 14px; border-radius: 12px; border: 1px solid #26334d; }
-        .view-controls { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; justify-content: center; }
-        .sub-btn { background: #090d16; color: var(--text); border: 1px solid #334155; padding: 7px 11px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: bold; }
-        .sub-btn.active { background: var(--warn); color: #090d16; border-color: var(--warn); }
-        .skin-btn.active { background: #f43f5e; color: #fff; border-color: #f43f5e; }
-        .svg-wrap { position: relative; width: 300px; height: 460px; background: radial-gradient(circle at 50% 35%, #162038 0%, #05080f 100%); border-radius: 14px; border: 1px solid #26334d; margin-bottom: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.6); }
+        input[type="text"], textarea { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #1f2937; background: var(--card); color: var(--text); margin-bottom: 10px; font-size: 0.88rem; }
+        .item-card { background: var(--card); padding: 12px; border-radius: 9px; margin-bottom: 8px; border-left: 4px solid var(--accent); }
+        .item-card h3 { color: var(--accent); margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; font-size: 0.94rem; }
+        .item-card span.tag { font-size: 0.66rem; background: #1f2937; padding: 2px 6px; border-radius: 4px; color: #e2e8f0; }
+        .item-card p { font-size: 0.84rem; line-height: 1.4; color: #cbd5e1; }
+        .pin-layout { display: flex; flex-direction: column; align-items: center; background: var(--card); padding: 12px; border-radius: 12px; border: 1px solid #1f2937; }
+        .view-controls { display: flex; gap: 5px; margin-bottom: 7px; flex-wrap: wrap; justify-content: center; }
+        .sub-btn { background: #060911; color: var(--text); border: 1px solid #374151; padding: 6px 9px; border-radius: 6px; cursor: pointer; font-size: 0.74rem; font-weight: bold; }
+        .sub-btn.active { background: var(--warn); color: #060911; border-color: var(--warn); }
+        .layer-btn.on { background: #1e3a5f; border-color: var(--accent); color: #7dd3fc; }
+        .svg-wrap { position: relative; width: 320px; height: 500px; background: radial-gradient(circle at 50% 35%, #111b30 0%, #03050a 100%); border-radius: 14px; border: 1px solid #1f2937; margin-bottom: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
         .pin-dot { cursor: pointer; }
-        @keyframes pulse { 0% { r: 6.5; opacity: 1; } 50% { r: 12; opacity: 0.6; } 100% { r: 6.5; opacity: 1; } }
-        .pin-target { animation: pulse 1.1s infinite; fill: #facc15 !important; stroke: #ef4444; stroke-width: 2.5; }
-        .pin-info-box { width: 100%; max-width: 480px; text-align: center; }
-        .flashcard { background: var(--card); border: 2px solid var(--accent); border-radius: 14px; padding: 28px 16px; text-align: center; cursor: pointer; min-height: 190px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
-        .flashcard h2 { font-size: 1.3rem; color: var(--accent); margin-bottom: 8px; }
-        .flashcard p { font-size: 0.96rem; color: var(--text); line-height: 1.4; }
+        @keyframes pulse { 0% { r: 5.5; opacity: 1; } 50% { r: 10.5; opacity: 0.65; } 100% { r: 5.5; opacity: 1; } }
+        .pin-target { animation: pulse 1s infinite; fill: #facc15 !important; stroke: #ef4444; stroke-width: 2.5; }
+        .pin-info-box { width: 100%; max-width: 500px; text-align: center; }
+        .flashcard { background: var(--card); border: 2px solid var(--accent); border-radius: 14px; padding: 26px 15px; text-align: center; cursor: pointer; min-height: 185px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .flashcard h2 { font-size: 1.25rem; color: var(--accent); margin-bottom: 8px; }
+        .flashcard p { font-size: 0.94rem; color: var(--text); line-height: 1.4; }
         .fc-controls { display: flex; justify-content: center; gap: 12px; margin-top: 12px; }
-        .quiz-box { background: var(--card); padding: 16px; border-radius: 12px; border: 1px solid #26334d; }
-        .quiz-stats { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.84rem; color: var(--muted); font-weight: bold; }
-        .quiz-q { font-size: 1.02rem; margin-bottom: 12px; color: var(--text); line-height: 1.45; white-space: pre-line; }
-        .option-btn { display: block; width: 100%; text-align: left; background: #090d16; color: var(--text); border: 1px solid #26334d; padding: 10px 13px; border-radius: 8px; margin-bottom: 8px; cursor: pointer; font-size: 0.9rem; }
+        .quiz-box { background: var(--card); padding: 15px; border-radius: 12px; border: 1px solid #1f2937; }
+        .quiz-stats { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.82rem; color: var(--muted); font-weight: bold; }
+        .quiz-q { font-size: 1rem; margin-bottom: 12px; color: var(--text); line-height: 1.45; white-space: pre-line; }
+        .option-btn { display: block; width: 100%; text-align: left; background: #060911; color: var(--text); border: 1px solid #1f2937; padding: 9px 12px; border-radius: 8px; margin-bottom: 7px; cursor: pointer; font-size: 0.88rem; }
         .option-btn.correct { background: rgba(34, 197, 94, 0.25); border-color: var(--success); color: #86efac; }
         .option-btn.wrong { background: rgba(239, 68, 68, 0.25); border-color: var(--danger); color: #fca5a5; }
-        .btn { background: var(--accent); color: #090d16; border: none; padding: 9px 15px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.85rem; }
+        .btn { background: var(--accent); color: #060911; border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.84rem; }
         .note-item { background: var(--card); padding: 10px; border-radius: 8px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; }
-        .del-btn { background: var(--danger); color: white; border: none; padding: 5px 9px; border-radius: 5px; cursor: pointer; font-size: 0.76rem; }
+        .del-btn { background: var(--danger); color: white; border: none; padding: 4px 8px; border-radius: 5px; cursor: pointer; font-size: 0.74rem; }
     </style>
 </head>
 <body>
 <header>
-    <h1>🫀 Spor Anatomisi Çift Katmanlı Atlas</h1>
-    <p>İskelet & Kas Görünümü / Cilt & İç Damar Görünümü Sınav Portalı</p>
+    <h1>🧬 Spor Anatomisi Tam Kapsamlı Atlas (40 Bölge)</h1>
+    <p>İskelet, Kas Lifleri, İç Organlar, Sinir Ağı ve Kılcal Damar Sistemi</p>
 </header>
 <div class="tabs">
-    <button class="tab-btn active" onclick="showTab('gorsel', this)">🫀 Atlas İğneleme</button>
+    <button class="tab-btn active" onclick="showTab('gorsel', this)">🧬 40 Noktalı Atlas</button>
     <button class="tab-btn" onclick="showTab('terimler', this)">🔄 Terimler</button>
-    <button class="tab-btn" onclick="showTab('rehber', this)">💪 Rehber</button>
+    <button class="tab-btn" onclick="showTab('rehber', this)">💪 Tam Rehber</button>
     <button class="tab-btn" onclick="showTab('kartlar', this)">🗂️ Kartlar</button>
     <button class="tab-btn" onclick="showTab('quiz', this)">⏱️ Genel Test</button>
     <button class="tab-btn" onclick="showTab('notlar', this)">📝 Notlar</button>
@@ -63,128 +63,125 @@
 <div id="gorsel" class="section active">
     <div class="pin-layout">
         <div class="view-controls">
-            <button class="sub-btn skin-btn active" id="styleBoneBtn" onclick="setAtlasStyle('bone')">💀 İskelet & Kas Görünümü</button>
-            <button class="sub-btn skin-btn" id="styleSkinBtn" onclick="setAtlasStyle('skin')">🧍 Cilt & İç Damar Görünümü</button>
+            <button class="sub-btn active" id="modeQuizBtn" onclick="setPinMode('quiz')">🎯 Görsel Sınav (40 Bölge)</button>
+            <button class="sub-btn" id="modeExploreBtn" onclick="setPinMode('explore')">🔍 Tüm Noktaları İncele</button>
         </div>
         <div class="view-controls">
-            <button class="sub-btn active" id="modeQuizBtn" onclick="setPinMode('quiz')">🎯 Görsel Sınav Modu</button>
-            <button class="sub-btn" id="modeExploreBtn" onclick="setPinMode('explore')">🔍 Noktaları İncele</button>
+            <button class="sub-btn layer-btn" onclick="toggleLayer('skinLayer', this)">🧍 Cilt</button>
+            <button class="sub-btn layer-btn on" onclick="toggleLayer('muscleLayer', this)">💪 Kas</button>
+            <button class="sub-btn layer-btn on" onclick="toggleLayer('boneLayer', this)">💀 İskelet</button>
+            <button class="sub-btn layer-btn on" onclick="toggleLayer('organLayer', this)">🫁 Organ</button>
+            <button class="sub-btn layer-btn on" onclick="toggleLayer('vascularLayer', this)">🩸 Damar</button>
+            <button class="sub-btn layer-btn on" onclick="toggleLayer('nerveLayer', this)">⚡ Sinir</button>
         </div>
         <div class="svg-wrap">
-            <svg viewBox="0 0 300 460" width="300" height="460">
+            <svg viewBox="0 0 320 500" width="320" height="500">
                 <defs>
                     <linearGradient id="skinGrad" x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0%" stop-color="rgba(224, 172, 138, 0.48)"/>
-                        <stop offset="50%" stop-color="rgba(241, 194, 165, 0.34)"/>
-                        <stop offset="100%" stop-color="rgba(198, 134, 98, 0.52)"/>
+                        <stop offset="0%" stop-color="rgba(224, 172, 138, 0.45)"/><stop offset="50%" stop-color="rgba(241, 194, 165, 0.30)"/><stop offset="100%" stop-color="rgba(198, 134, 98, 0.48)"/>
                     </linearGradient>
                     <linearGradient id="muscleGrad" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="rgba(220, 38, 38, 0.55)"/>
-                        <stop offset="100%" stop-color="rgba(127, 29, 29, 0.65)"/>
+                        <stop offset="0%" stop-color="rgba(220, 38, 38, 0.35)"/><stop offset="100%" stop-color="rgba(127, 29, 29, 0.42)"/>
                     </linearGradient>
                     <linearGradient id="boneGrad" x1="0" y1="0" x2="1" y2="0">
                         <stop offset="0%" stop-color="#cbd5e1"/><stop offset="50%" stop-color="#f8fafc"/><stop offset="100%" stop-color="#94a3b8"/>
                     </linearGradient>
                 </defs>
 
-                <!-- 1. CİLT & DIŞ BEDEN SİLÜETİ (Cilt Görünümünde Aktif) -->
+                <!-- 1. CİLT KATMANI -->
                 <g id="skinLayer" style="display:none;">
-                    <path d="M150,11 C169,11 178,25 176,44 C174,57 165,65 160,68 L160,78 C187,80 213,89 222,110 L244,178 L257,236 L244,240 L226,184 L209,129 L198,208 L205,304 L196,426 L173,426 L175,310 L158,228 L142,228 L125,310 L127,426 L104,426 L95,304 L102,208 L91,129 L74,184 L56,240 L43,236 L56,178 L78,110 C87,89 113,80 140,78 L140,68 C135,65 126,57 124,44 C122,25 131,11 150,11 Z" fill="url(#skinGrad)" stroke="#e2a885" stroke-width="1.8"/>
-                    <path d="M137,43 Q150,47 163,43" fill="none" stroke="rgba(198, 134, 98, 0.55)" stroke-width="1.3"/>
-                    <path d="M112,126 Q130,134 148,125 M188,126 Q170,134 152,125" fill="none" stroke="rgba(198, 134, 98, 0.55)" stroke-width="1.5"/>
+                    <path d="M160,10 C180,10 190,25 188,45 C186,58 176,66 170,70 L170,80 C199,82 227,92 237,115 L260,188 L275,252 L260,256 L241,195 L223,136 L211,222 L219,326 L209,462 L185,462 L187,332 L169,244 L151,244 L133,332 L135,462 L111,462 L101,326 L109,222 L97,136 L79,195 L60,256 L45,252 L60,188 L83,115 C93,92 121,82 150,80 L150,70 C144,66 134,58 132,45 C130,25 140,10 160,10 Z" fill="url(#skinGrad)" stroke="#e2a885" stroke-width="1.6"/>
                 </g>
 
-                <!-- 2. YARIM KAS & YARIM İSKELET (İskelet & Kas Görünümünde Aktif) -->
-                <g id="muscleHalfLayer">
-                    <!-- Sağ Taraf Kas Dokusu -->
-                    <path d="M150,78 C123,80 97,89 88,110 L66,178 L53,236 L66,240 L84,184 L101,129 L112,208 L105,304 L114,426 L137,426 L135,310 L150,228 Z" fill="url(#muscleGrad)" stroke="#991b1b" stroke-width="1.4"/>
-                    <g stroke="rgba(254, 202, 202, 0.25)" stroke-width="1.1">
-                        <path d="M146,92 Q122,98 102,114"/><path d="M146,104 Q120,112 100,126"/><path d="M146,116 Q122,124 106,136"/>
-                        <path d="M118,225 L114,295"/><path d="M126,225 L124,295"/><path d="M134,225 L134,295"/>
+                <!-- 2. KAS DOKUSU & STRİASYON LİFLERİ -->
+                <g id="muscleLayer">
+                    <path d="M160,12 C179,12 188,26 186,45 C184,58 175,66 170,70 L170,80 C198,82 225,92 235,115 L258,188 L272,250 L258,254 L240,194 L222,136 L210,222 L218,326 L208,460 L185,460 L187,332 L168,244 L152,244 L133,332 L135,460 L112,460 L102,326 L110,222 L98,136 L80,194 L62,254 L48,250 L62,188 L85,115 C95,92 122,82 150,80 L150,70 C145,66 136,58 134,45 C132,26 141,12 160,12 Z" fill="url(#muscleGrad)" stroke="#7f1d1d" stroke-width="1.4"/>
+                    <g stroke="rgba(254, 202, 202, 0.2)" stroke-width="1">
+                        <path d="M154,92 Q125,98 102,115"/><path d="M154,104 Q122,112 100,128"/><path d="M154,116 Q125,124 108,138"/>
+                        <path d="M166,92 Q195,98 218,115"/><path d="M166,104 Q198,112 220,128"/><path d="M166,116 Q195,124 212,138"/>
+                        <path d="M122,240 L118,315"/><path d="M130,240 L128,315"/><path d="M138,240 L138,315"/>
+                        <path d="M198,240 L202,315"/><path d="M190,240 L192,315"/><path d="M182,240 L182,315"/>
                     </g>
                 </g>
 
-                <!-- 3. DETAYLI İSKELET KATMANI -->
-                <g id="boneLayer" fill="url(#boneGrad)" stroke="#64748b" stroke-width="1">
-                    <path d="M150,16 C164,16 171,26 169,40 C168,46 163,51 160,53 L158,62 C154,65 146,65 142,62 L140,53 C137,51 132,46 131,40 C129,26 136,16 150,16 Z"/>
-                    <circle cx="142" cy="38" r="4.5" fill="#090d16" stroke="none"/><circle cx="158" cy="38" r="4.5" fill="#090d16" stroke="none"/>
-                    <polygon points="150,43 147,50 153,50" fill="#090d16" stroke="none"/>
-                    <rect x="146" y="65" width="8" height="136" rx="3"/>
-                                        <path d="M146,81 Q122,76 98,85" fill="none" stroke="url(#boneGrad)" stroke-width="4.5" stroke-linecap="round"/>
-                    <path d="M154,81 Q178,76 202,85" fill="none" stroke="url(#boneGrad)" stroke-width="4.5" stroke-linecap="round"/>
-                    <polygon points="145,83 155,83 153,134 150,142 147,134"/>
+                <!-- 3. EN İNCE AYRINTILI İSKELET (EL & AYAK PARMAKLARI DAHİL) -->
+                <g id="boneLayer" fill="url(#boneGrad)" stroke="#64748b" stroke-width="0.9">
+                    <!-- Kafatası, Yüz & Alt Çene -->
+                    <path d="M160,14 C175,14 182,25 180,40 C179,47 174,52 171,54 L169,63 C164,66 156,66 151,63 L149,54 C146,52 141,47 140,40 C138,25 145,14 160,14 Z"/>
+                    <circle cx="151" cy="39" r="4.5" fill="#060911" stroke="none"/><circle cx="169" cy="39" r="4.5" fill="#060911" stroke="none"/>
+                    <polygon points="160,44 157,51 163,51" fill="#060911" stroke="none"/>
+                    <!-- Omurga (33 Omur Hattı) -->
+                    <rect x="156" y="67" width="8" height="146" rx="3"/>
+                    <g stroke="#475569" stroke-width="1"><line x1="156" y1="78" x2="164" y2="78"/><line x1="156" y1="90" x2="164" y2="90"/><line x1="156" y1="102" x2="164" y2="102"/><line x1="156" y1="114" x2="164" y2="114"/><line x1="156" y1="126" x2="164" y2="126"/><line x1="156" y1="140" x2="164" y2="140"/><line x1="156" y1="155" x2="164" y2="155"/><line x1="156" y1="170" x2="164" y2="170"/><line x1="156" y1="185" x2="164" y2="185"/></g>
+                    <!-- Köprücük, Sternum ve 12 Çift Kaburga -->
+                    <path d="M156,84 Q130,78 104,88" fill="none" stroke="url(#boneGrad)" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M164,84 Q190,78 216,88" fill="none" stroke="url(#boneGrad)" stroke-width="4.5" stroke-linecap="round"/>
+                    <polygon points="155,86 165,86 163,140 160,148 157,140"/>
                     <g fill="none" stroke="url(#boneGrad)" stroke-width="3" stroke-linecap="round">
-                        <path d="M145,90 Q118,90 113,102 Q120,109 145,107"/><path d="M155,90 Q182,90 187,102 Q180,109 155,107"/>
-                        <path d="M145,103 Q112,104 109,118 Q117,126 145,123"/><path d="M155,103 Q188,104 191,118 Q183,126 155,123"/>
-                        <path d="M145,116 Q110,118 110,134 Q121,141 145,137"/><path d="M155,116 Q190,118 190,134 Q179,141 155,137"/>
-                        <path d="M145,129 Q115,133 117,148 Q128,153 145,149"/><path d="M155,129 Q185,133 183,148 Q172,153 155,149"/>
+                        <path d="M155,94 Q126,94 121,106 Q128,114 155,111"/><path d="M165,94 Q194,94 199,106 Q192,114 165,111"/>
+                        <path d="M155,107 Q120,108 117,123 Q125,131 155,128"/><path d="M165,107 Q200,108 203,123 Q195,131 165,128"/>
+                        <path d="M155,120 Q118,122 118,139 Q129,146 155,142"/><path d="M165,120 Q202,122 202,139 Q191,146 165,142"/>
+                        <path d="M155,133 Q123,137 125,153 Q136,158 155,154"/><path d="M165,133 Q197,137 195,153 Q184,158 165,154"/>
                     </g>
-                    <path d="M119,194 Q150,205 181,194 L188,219 Q168,231 157,218 L143,218 Q132,231 112,219 Z"/>
-                    <ellipse cx="130" cy="211" rx="6.5" ry="8.5" fill="#090d16" stroke="none"/><ellipse cx="170" cy="211" rx="6.5" ry="8.5" fill="#090d16" stroke="none"/>
-                    <rect x="90" y="88" width="7.5" height="72" rx="3.5" transform="rotate(16 93 88)"/>
-                    <rect x="202" y="88" width="7.5" height="72" rx="3.5" transform="rotate(-16 205 88)"/>
-                    <rect x="68" y="162" width="4" height="66" rx="2" transform="rotate(14 70 162)"/><rect x="74" y="163" width="4" height="66" rx="2" transform="rotate(14 76 163)"/>
-                    <rect x="228" y="162" width="4" height="66" rx="2" transform="rotate(-14 230 162)"/><rect x="222" y="163" width="4" height="66" rx="2" transform="rotate(-14 224 163)"/>
-                    <rect x="115" y="220" width="9.5" height="90" rx="4.5" transform="rotate(-3 119 220)"/>
-                    <rect x="175" y="220" width="9.5" height="90" rx="4.5" transform="rotate(3 179 220)"/>
-                    <circle cx="120" cy="316" r="5.5"/><circle cx="180" cy="316" r="5.5"/>
-                    <rect x="118" y="325" width="7.5" height="92" rx="3.5"/><rect x="110" y="327" width="4" height="88" rx="2"/>
-                    <rect x="174" y="325" width="7.5" height="92" rx="3.5"/><rect x="186" y="327" width="4" height="88" rx="2"/>
+                    <!-- Leğen Kemiği (Pelvis) -->
+                    <path d="M126,204 Q160,216 194,204 L201,231 Q179,244 167,230 L153,230 Q141,244 119,231 Z"/>
+                    <ellipse cx="138" cy="223" rx="7" ry="9" fill="#060911" stroke="none"/><ellipse cx="182" cy="223" rx="7" ry="9" fill="#060911" stroke="none"/>
+                    <!-- Kollar (Humerus, Radius, Ulna) & El Parmak Kemikleri (Metacarpals/Phalanges) -->
+                    <rect x="96" y="92" width="8" height="76" rx="3.5" transform="rotate(16 99 92)"/><rect x="216" y="92" width="8" height="76" rx="3.5" transform="rotate(-16 219 92)"/>
+                    <rect x="72" y="170" width="4" height="70" rx="2" transform="rotate(14 74 170)"/><rect x="78" y="171" width="4" height="70" rx="2" transform="rotate(14 80 171)"/>
+                    <rect x="244" y="170" width="4" height="70" rx="2" transform="rotate(-14 246 170)"/><rect x="238" y="171" width="4" height="70" rx="2" transform="rotate(-14 240 171)"/>
+                    <g stroke="url(#boneGrad)" stroke-width="2" stroke-linecap="round">
+                        <line x1="56" y1="244" x2="48" y2="262"/><line x1="59" y1="245" x2="52" y2="265"/><line x1="62" y1="246" x2="57" y2="266"/><line x1="65" y1="246" x2="62" y2="264"/>
+                        <line x1="264" y1="244" x2="272" y2="262"/><line x1="261" y1="245" x2="268" y2="265"/><line x1="258" y1="246" x2="263" y2="266"/><line x1="255" y1="246" x2="258" y2="264"/>
+                    </g>
+                    <!-- Bacaklar (Femur, Patella, Tibia, Fibula) & Ayak Kemikleri (Tarsals/Metatarsals) -->
+                    <rect x="123" y="232" width="10" height="96" rx="4.5" transform="rotate(-3 127 232)"/><rect x="187" y="232" width="10" height="96" rx="4.5" transform="rotate(3 191 232)"/>
+                    <circle cx="128" cy="336" r="6"/><circle cx="192" cy="336" r="6"/>
+                    <rect x="126" y="346" width="8" height="98" rx="3.5"/><rect x="117" y="348" width="4.5" height="94" rx="2"/>
+                    <rect x="186" y="346" width="8" height="98" rx="3.5"/><rect x="199" y="348" width="4.5" height="94" rx="2"/>
+                    <path d="M128,446 L112,464 L134,464 Z"/><path d="M192,446 L208,464 L186,464 Z"/>
                 </g>
 
+                <!-- 4. İÇ ORGANLAR (BEYİN, AKCİĞER, KALP, KARACİĞER, MİDE, BÖBREK, BAĞIRSAK) -->
+                <g id="organLayer" opacity="0.82">
+                    <!-- Beyin (Cerebrum) -->
+                    <ellipse cx="160" cy="25" rx="14" ry="9" fill="#f472b6" stroke="#fbcfe8" stroke-width="1"/>
+                    <!-- Akciğerler (Pulmo) -->
+                    <path d="M155,96 C136,96 126,112 128,134 C130,142 146,142 155,136 Z" fill="rgba(244, 114, 182, 0.45)"/>
+                    <path d="M165,96 C184,96 194,112 192,134 C190,142 174,142 165,136 Z" fill="rgba(244, 114, 182, 0.45)"/>
+                    <!-- Kalp (Cor) -->
+                    <path d="M163,108 C169,101 178,107 176,118 C174,128 163,134 159,131 C155,128 156,114 163,108 Z" fill="#dc2626" stroke="#fca5a5" stroke-width="1.2"/>
+                    <!-- Karaciğer (Hepar) & Mide (Gaster) -->
+                    <path d="M132,144 Q158,140 166,150 Q150,162 132,156 Z" fill="#991b1b"/>
+                    <path d="M164,146 Q184,146 184,158 Q174,166 162,158 Z" fill="#fb923c"/>
+                    <!-- Böbrekler (Ren) -->
+                    <ellipse cx="143" cy="168" rx="4.5" ry="7" fill="#7f1d1d"/><ellipse cx="177" cy="168" rx="4.5" ry="7" fill="#7f1d1d"/>
+                    <!-- Bağırsaklar (İntestinum) -->
+                    <rect x="140" y="172" width="40" height="32" rx="10" fill="rgba(251, 146, 60, 0.55)" stroke="#fdba74" stroke-width="1.5"/>
+                </g>
+
+                <!-- 5. KILCAL & ANA DAMAR AĞI -->
                 <g id="vascularLayer" fill="none" stroke-linecap="round">
-                    <path d="M153,103 C158,97 167,102 165,112 C163,121 153,127 149,125 C145,122 146,109 153,103 Z" fill="#dc2626" stroke="#fca5a5" stroke-width="1"/>
                     <g stroke="#3b82f6" stroke-width="2.2" opacity="0.88">
-                        <path d="M145,106 L145,204 L125,255 L122,415"/><path d="M145,204 L175,255 L178,415"/>
-                        <path d="M145,76 L142,35"/><path d="M145,86 L92,102 L62,222"/><path d="M145,86 L208,102 L238,222"/>
+                        <path d="M155,112 L155,218 L133,270 L130,445"/><path d="M155,218 L187,270 L190,445"/>
+                        <path d="M155,80 L152,35"/><path d="M155,90 L98,108 L66,238"/><path d="M155,90 L222,108 L254,238"/>
                     </g>
-                    <g stroke="#ef4444" stroke-width="2.5">
-                        <path d="M153,103 Q150,91 148,104 L148,206 L121,255 L118,415"/><path d="M148,206 L179,255 L182,415"/>
-                        <path d="M150,94 L156,35"/><path d="M150,94 L144,35"/>
-                        <path d="M152,96 L96,105 L66,224"/><path d="M152,96 L204,105 L234,224"/>
+                    <g stroke="#ef4444" stroke-width="2.4">
+                        <path d="M163,108 Q160,95 158,110 L158,220 L129,270 L126,445"/><path d="M158,220 L191,270 L194,445"/>
+                        <path d="M160,98 L166,35"/><path d="M160,98 L154,35"/>
+                        <path d="M162,100 L102,111 L70,240"/><path d="M162,100 L218,111 L250,240"/>
+                    </g>
+                    <g stroke="#f87171" stroke-width="1" opacity="0.8">
+                        <path d="M129,270 L114,295"/><path d="M191,270 L206,295"/><path d="M88,138 L74,158"/><path d="M232,138 L246,158"/>
                     </g>
                 </g>
-                <g id="pinLayer"></g>
-            </svg>
-        </div>
-        <div class="pin-info-box" id="pinInteractionArea"></div>
-    </div>
-</div>
 
-                    <path d="M146,81 Q122,76 98,85" fill="none" stroke="url(#boneGrad)" stroke-width="4.5" stroke-linecap="round"/>
-                    <path d="M154,81 Q178,76 202,85" fill="none" stroke="url(#boneGrad)" stroke-width="4.5" stroke-linecap="round"/>
-                    <polygon points="145,83 155,83 153,134 150,142 147,134"/>
-                    <g fill="none" stroke="url(#boneGrad)" stroke-width="3" stroke-linecap="round">
-                        <path d="M145,90 Q118,90 113,102 Q120,109 145,107"/><path d="M155,90 Q182,90 187,102 Q180,109 155,107"/>
-                        <path d="M145,103 Q112,104 109,118 Q117,126 145,123"/><path d="M155,103 Q188,104 191,118 Q183,126 155,123"/>
-                        <path d="M145,116 Q110,118 110,134 Q121,141 145,137"/><path d="M155,116 Q190,118 190,134 Q179,141 155,137"/>
-                        <path d="M145,129 Q115,133 117,148 Q128,153 145,149"/><path d="M155,129 Q185,133 183,148 Q172,153 155,149"/>
-                    </g>
-                    <path d="M119,194 Q150,205 181,194 L188,219 Q168,231 157,218 L143,218 Q132,231 112,219 Z"/>
-                    <ellipse cx="130" cy="211" rx="6.5" ry="8.5" fill="#090d16" stroke="none"/><ellipse cx="170" cy="211" rx="6.5" ry="8.5" fill="#090d16" stroke="none"/>
-                    <rect x="90" y="88" width="7.5" height="72" rx="3.5" transform="rotate(16 93 88)"/>
-                    <rect x="202" y="88" width="7.5" height="72" rx="3.5" transform="rotate(-16 205 88)"/>
-                    <rect x="68" y="162" width="4" height="66" rx="2" transform="rotate(14 70 162)"/><rect x="74" y="163" width="4" height="66" rx="2" transform="rotate(14 76 163)"/>
-                    <rect x="228" y="162" width="4" height="66" rx="2" transform="rotate(-14 230 162)"/><rect x="222" y="163" width="4" height="66" rx="2" transform="rotate(-14 224 163)"/>
-                    <rect x="115" y="220" width="9.5" height="90" rx="4.5" transform="rotate(-3 119 220)"/>
-                    <rect x="175" y="220" width="9.5" height="90" rx="4.5" transform="rotate(3 179 220)"/>
-                    <circle cx="120" cy="316" r="5.5"/><circle cx="180" cy="316" r="5.5"/>
-                    <rect x="118" y="325" width="7.5" height="92" rx="3.5"/><rect x="110" y="327" width="4" height="88" rx="2"/>
-                    <rect x="174" y="325" width="7.5" height="92" rx="3.5"/><rect x="186" y="327" width="4" height="88" rx="2"/>
-                </g>
-
-                <!-- 4. KALP VE DAMAR AĞI KATMANI -->
-                <g id="vascularLayer" fill="none" stroke-linecap="round">
-                    <path d="M153,103 C158,97 167,102 165,112 C163,121 153,127 149,125 C145,122 146,109 153,103 Z" fill="#dc2626" stroke="#fca5a5" stroke-width="1"/>
-                    <g stroke="#3b82f6" stroke-width="2.2" opacity="0.88">
-                        <path d="M145,106 L145,204 L125,255 L122,415"/><path d="M145,204 L175,255 L178,415"/>
-                        <path d="M145,76 L142,35"/><path d="M145,86 L92,102 L62,222"/><path d="M145,86 L208,102 L238,222"/>
-                    </g>
-                    <g stroke="#ef4444" stroke-width="2.5">
-                        <path d="M153,103 Q150,91 148,104 L148,206 L121,255 L118,415"/><path d="M148,206 L179,255 L182,415"/>
-                        <path d="M150,94 L156,35"/><path d="M150,94 L144,35"/>
-                        <path d="M152,96 L96,105 L66,224"/><path d="M152,96 L204,105 L234,224"/>
-                    </g>
+                <!-- 6. SİNİR SİSTEMİ (NÖROANATOMİ AĞI) -->
+                <g id="nerveLayer" fill="none" stroke="#facc15" stroke-width="1.3" opacity="0.85" stroke-linecap="round">
+                    <path d="M160,34 L160,210"/>
+                    <path d="M160,86 L104,104 L68,248"/><path d="M160,86 L216,104 L252,248"/>
+                    <path d="M160,205 L134,265 L131,452"/><path d="M160,205 L186,265 L189,452"/>
+                    <path d="M160,115 L132,126"/><path d="M160,115 L188,126"/><path d="M160,145 L135,156"/><path d="M160,145 L185,156"/>
                 </g>
                 <g id="pinLayer"></g>
             </svg>
@@ -194,11 +191,11 @@
 </div>
 
 <div id="terimler" class="section">
-    <input type="text" id="termSearch" onkeyup="filterTerms()" placeholder="Yön, hareket veya damar ara...">
+    <input type="text" id="termSearch" onkeyup="filterTerms()" placeholder="Yön, hareket, sinir veya damar ara...">
     <div id="termList"></div>
 </div>
 <div id="rehber" class="section">
-    <input type="text" id="searchInput" onkeyup="filterMuscles()" placeholder="Kemik, kas veya damar ara...">
+    <input type="text" id="searchInput" onkeyup="filterMuscles()" placeholder="38 anatomik bölgeden herhangi birini ara (Örn: Siyatik, Karaciğer, Femur)...">
     <div id="muscleList"></div>
 </div>
 <div id="kartlar" class="section">
@@ -222,56 +219,59 @@
 
 <script>
     const pinPoints = [
-        { id: 1, style: "bone", x: 150, y: 26, name: "Cranium (Kafatası)", type: "Kemik", desc: "Beyni koruyan ve yüz iskeletini oluşturan kemik yapıdır." },
-        { id: 2, style: "bone", x: 118, y: 105, name: "Pectoralis Major", type: "Kas", desc: "Kola adduksiyon, iç rotasyon ve fleksiyon yaptıran ana göğüs kasıdır." },
-        { id: 3, style: "bone", x: 175, y: 112, name: "Costae (Kaburgalar) & Pulmo", type: "Kemik/Organ", desc: "12 çift kaburga kemiği ve içindeki solunum organı akciğer." },
-        { id: 4, style: "bone", x: 170, y: 205, name: "Pelvis (Leğen Kemiği)", type: "Kemik", desc: "Omurga ile alt ekstremiteleri birbirine bağlayan kemik çatı." },
-        { id: 5, style: "bone", x: 120, y: 260, name: "Quadriceps Femoris", type: "Kas", desc: "Diz eklemine ekstansiyon yaptıran 4 başlı ön uyluk kas grubu." },
-        { id: 6, style: "bone", x: 179, y: 265, name: "Femur (Uyluk Kemiği)", type: "Kemik", desc: "Vücudun en uzun, en ağır ve en güçlü kemiğidir." },
-        { id: 7, style: "bone", x: 180, y: 316, name: "Patella (Diz Kapağı)", type: "Kemik", desc: "Diz eklemini koruyan ve kuvvet kolunu artıran susamsı kemik." },
-        { id: 8, style: "bone", x: 177, y: 368, name: "Tibia & Fibula", type: "Kemik", desc: "Alt bacağın ana yük taşıyıcı kaval kemiği ve destek kamış kemiği." },
-        { id: 9, style: "skin", x: 144, y: 66, name: "Arteria Carotis (Şah Damarı)", type: "Atardamar", desc: "Kalpten çıkan oksijenli kanı baş ve beyne taşıyan ana boyun atardamarı." },
-        { id: 10, style: "skin", x: 155, y: 112, name: "Cor (Kalp) & Arcus Aortae", type: "Dolaşım", desc: "Vücuda kan pompalayan kaslı organ ve en büyük ana atardamar kemeri." },
-        { id: 11, style: "skin", x: 86, y: 125, name: "Arteria Brachialis (Kol Damarı)", type: "Atardamar", desc: "Üst kol boyunca ilerleyen ve tansiyon ölçümünde dinlenen ana atardamar." },
-        { id: 12, style: "skin", x: 64, y: 195, name: "Arteria Radialis (Nabız Damarı)", type: "Atardamar", desc: "Ön kolda el bileğine kadar uzanan ve nabız alınan atardamar." },
-        { id: 13, style: "skin", x: 148, y: 165, name: "Aorta Abdominalis & Vena Cava", type: "Ana Damar", desc: "Karın bölgesinden aşağı inen ana atardamar ve kalbe dönen ana toplardamar." },
-        { id: 14, style: "skin", x: 121, y: 255, name: "Arteria Femoralis", type: "Atardamar", desc: "Kasık bölgesinden uyluğa inen bacağın en büyük ana atardamarı." },
-        { id: 15, style: "skin", x: 178, y: 355, name: "Vena Saphena & Tibialis", type: "Toplardamar", desc: "Alt bacaktan yukarı doğru kanı kalbe taşıyan damar ağı." }
+        { id: 1, x: 160, y: 18, name: "Cranium (Kafatası Kemiği)", type: "İskelet", desc: "Beyni dış darbelerden koruyan ve yüz iskeletini oluşturan kemik çatı." },
+        { id: 2, x: 160, y: 27, name: "Cerebrum (Beyin)", type: "Sinir/Organ", desc: "İstemli kas hareketlerini, dengeyi ve bilişsel fonksiyonları yöneten merkez." },
+        { id: 3, x: 151, y: 39, name: "Orbita (Göz Çukuru) & Maxilla", type: "İskelet", desc: "Göz küresini koruyan kemik boşluk ve üst çene kemiği." },
+        { id: 4, x: 160, y: 58, name: "Mandibula (Alt Çene Kemiği)", type: "İskelet", desc: "Kafatasının tek hareketli kemiğidir; çiğneme kasları buraya tutunur." },
+        { id: 5, x: 152, y: 68, name: "Arteria Carotis (Şah Damarı)", type: "Damar", desc: "Kalpten çıkan oksijenli kanı beyne taşıyan ana boyun atardamarı." },
+        { id: 6, x: 168, y: 70, name: "Vena Jugularis", type: "Damar", desc: "Baş ve boyun bölgesindeki kanı kalbe geri döndüren ana toplardamar." },
+        { id: 7, x: 125, y: 82, name: "Clavicula (Köprücük Kemiği)", type: "İskelet", desc: "Üst ekstremiteyi gövdeye bağlayan ve en sık kırılan S şeklindeki kemik." },
+        { id: 8, x: 160, y: 92, name: "Manubrium Sterni (Göğüs Kemiği Üstü)", type: "İskelet", desc: "Sternumun üst parçası; köprücük kemiği ve 1. kaburga buraya bağlanır." },
+        { id: 9, x: 112, y: 102, name: "Deltoideus (Omuz Kası)", type: "Kas", desc: "Omuza şeklini veren 3 parçalı kastır; kola abduksiyon yaptırır." },
+        { id: 10, x: 132, y: 108, name: "Pectoralis Major (Göğüs Kası)", type: "Kas", desc: "Kola adduksiyon, iç rotasyon ve fleksiyon yaptıran büyük göğüs kası." },
+        { id: 11, x: 170, y: 114, name: "Cor (Kalp) & Arcus Aortae", type: "Organ/Damar", desc: "Vücuda kan pompalayan kaslı organ ve en büyük ana atardamar kemeri." },
+        { id: 12, x: 185, y: 118, name: "Pulmo (Akciğerler)", type: "Organ", desc: "Göğüs kafesi içinde gaz değişimini (O2-CO2) sağlayan temel solunum organı." },
+        { id: 13, x: 198, y: 126, name: "Costae (Kaburgalar)", type: "İskelet", desc: "12 çift kemikten oluşan ve göğüs boşluğu organlarını koruyan kafes." },
+        { id: 14, x: 96, y: 125, name: "Humerus & Arteria Brachialis", type: "İskelet/Damar", desc: "Üst kol kemiği ve tansiyon ölçümünde kullanılan ana kol atardamarı." },
+        { id: 15, x: 86, y: 138, name: "Biceps Brachii (Pazu Kası)", type: "Kas", desc: "Ön kola fleksiyon ve supinasyon yaptıran iki başlı ön kol kası." },
+        { id: 16, x: 228, y: 115, name: "Plexus Brachialis (Kol Sinir Ağı)", type: "Sinir", desc: "Boyun omurlarından çıkıp omuz, kol ve ele giden ana sinir demeti." },
+        { id: 17, x: 146, y: 148, name: "Hepar (Karaciğer)", type: "Organ", desc: "Vücudun en büyük iç organı; glikojen depolama ve metabolizma merkezi." },
+        { id: 18, x: 174, y: 154, name: "Gaster (Mide)", type: "Organ", desc: "Diyaframın altında yer alan ve besinlerin mekanik/kimyasal sindirimini yapan organ." },
+        { id: 19, x: 160, y: 162, name: "Columna Vertebralis (Omurga)", type: "İskelet/Sinir", desc: "33-34 omurdan oluşan ve içinden omurilik (Medulla Spinalis) geçen ana eksen." },
+        { id: 20, x: 143, y: 168, name: "Ren (Böbrekler)", type: "Organ", desc: "Kanı süzerek sıvı-elektrolit dengesini ve idrar üretimini sağlayan organ." },
+        { id: 21, x: 74, y: 198, name: "Radius & Arteria Radialis", type: "İskelet/Damar", desc: "Ön kolun dış yan kemiği ve bilekten nabız alınan ana atardamar." },
+        { id: 22, x: 242, y: 198, name: "Ulna (Dirsek Kemiği)", type: "İskelet", desc: "Ön kolun iç yanında (serçe parmak tarafında) bulunan uzun kemik." },
+        { id: 23, x: 160, y: 190, name: "İntestinum (İnce & Kalın Bağırsaklar)", type: "Organ", desc: "Karın boşluğunda besin ve su emilimini gerçekleştiren sindirim kanalı." },
+        { id: 24, x: 136, y: 216, name: "Pelvis / Os Coxae (Leğen Kemiği)", type: "İskelet", desc: "İlium, İschium ve Pubis kemiklerinin birleşmesiyle oluşan kalça çatısı." },
+        { id: 25, x: 56, y: 254, name: "Metacarpals & Phalanges (El Kemikleri)", type: "İskelet", desc: "El tarak kemikleri ve el parmak kemikleri." },
+        { id: 26, x: 264, y: 254, name: "Nervus Medianus & Ulnaris", type: "Sinir", desc: "El parmaklarının hareketini ve duyusunu sağlayan uç sinir dalları." },
+        { id: 27, x: 129, y: 270, name: "Arteria Femoralis", type: "Damar", desc: "Kasık bölgesinden uyluğa inen bacağın en büyük ana atardamarı." },
+        { id: 28, x: 118, y: 280, name: "Quadriceps Femoris", type: "Kas", desc: "Diz eklemine ekstansiyon yaptıran 4 başlı ön uyluk kas grubu." },
+        { id: 29, x: 191, y: 280, name: "Femur (Uyluk Kemiği)", type: "İskelet", desc: "İnsan vücudunun en uzun, en ağır ve en dayanıklı kemiği." },
+        { id: 30, x: 185, y: 295, name: "Nervus Ischiadicus (Siyatik Siniri)", type: "Sinir", desc: "İnsan vücudunun en kalın ve en uzun sinir hattı." },
+        { id: 31, x: 128, y: 336, name: "Patella (Diz Kapağı)", type: "İskelet", desc: "Diz eklemini koruyan en büyük susamsı (sesamoid) kemik." },
+        { id: 32, x: 192, y: 338, name: "Articulatio Genus (Diz Eklemi)", type: "İskelet", desc: "Femur, Tibia ve Patella arasında yer alan vücudun en büyük eklemi." },
+        { id: 33, x: 128, y: 385, name: "Tibia (Kaval Kemiği)", type: "İskelet", desc: "Alt bacağın iç yanında bulunan ana yük taşıyıcı kemik." },
+        { id: 34, x: 117, y: 388, name: "Fibula (Kamış Kemiği)", type: "İskelet", desc: "Alt bacağın dış yanında yer alan ince destek ve kas tutunma kemiği." },
+        { id: 35, x: 190, y: 395, name: "Vena Saphena Magna", type: "Damar", desc: "Ayaktan kasığa kadar uzanan vücudun en uzun yüzeysel toplardamarı." },
+        { id: 36, x: 205, y: 395, name: "Tibialis Anterior", type: "Kas", desc: "Ayak bileğine dorsifleksiyon (ayağı yukarı çekme) yaptıran ön bacak kası." },
+        { id: 37, x: 128, y: 444, name: "Tarsals & Calcaneus (Ayak Bileği)", type: "İskelet", desc: "Ayak bileği kemikleri ve Aşil tendonunun bağlandığı topuk kemiği." },
+        { id: 38, x: 118, y: 462, name: "Metatarsals & Phalanges (Ayak Parmakları)", type: "İskelet", desc: "Yürüme ve sıçramada denge sağlayan ayak tarak ve parmak kemikleri." }
     ];
-
-    let atlasStyle = 'bone', pinMode = 'quiz', currentPinTarget = null, pinAnswered = false, pinCorrect = 0, pinWrong = 0;
-
-    function setAtlasStyle(style) {
-        atlasStyle = style;
-        document.getElementById('styleBoneBtn').classList.toggle('active', style === 'bone');
-        document.getElementById('styleSkinBtn').classList.toggle('active', style === 'skin');
-        if (style === 'skin') {
-            document.getElementById('skinLayer').style.display = 'inline';
-            document.getElementById('muscleHalfLayer').style.display = 'none';
-            document.getElementById('boneLayer').style.opacity = '0.35';
-        } else {
-            document.getElementById('skinLayer').style.display = 'none';
-            document.getElementById('muscleHalfLayer').style.display = 'inline';
-            document.getElementById('boneLayer').style.opacity = '1';
-        }
-        renderPins();
-    }
-
+    function toggleLayer(layerId, btn) { const el = document.getElementById(layerId); const isHidden = el.style.display === 'none'; el.style.display = isHidden ? 'inline' : 'none'; btn.classList.toggle('on', isHidden); }
+    let pinMode = 'quiz', currentPinTarget = null, pinAnswered = false, pinCorrect = 0, pinWrong = 0;
     function setPinMode(mode) { pinMode = mode; document.getElementById('modeQuizBtn').classList.toggle('active', mode === 'quiz'); document.getElementById('modeExploreBtn').classList.toggle('active', mode === 'explore'); renderPins(); }
-
     function renderPins() {
         const layer = document.getElementById('pinLayer'), area = document.getElementById('pinInteractionArea');
-        const activePts = pinPoints.filter(p => p.style === atlasStyle);
         if (pinMode === 'explore') {
-            layer.innerHTML = activePts.map(p => `<g class="pin-dot" onclick="inspectPin(${p.id})"><circle cx="${p.x}" cy="${p.y}" r="8.5" fill="#38bdf8" stroke="#090d16" stroke-width="2"/><text x="${p.x}" y="${p.y + 3.5}" text-anchor="middle" fill="#090d16" font-size="9.5" font-weight="bold">${p.id}</text></g>`).join('');
-            area.innerHTML = `<p style="color:var(--muted); font-size:0.88rem;">👆 Görünüm butonlarıyla İskelet veya Cilt & Damar moduna geçebilir, noktalara dokunarak inceleyebilirsin.</p>`;
+            layer.innerHTML = pinPoints.map(p => `<g class="pin-dot" onclick="inspectPin(${p.id})"><circle cx="${p.x}" cy="${p.y}" r="6.5" fill="#38bdf8" stroke="#060911" stroke-width="1.5"/><text x="${p.x}" y="${p.y + 2.8}" text-anchor="middle" fill="#060911" font-size="7.5" font-weight="bold">${p.id}</text></g>`).join('');
+            area.innerHTML = `<p style="color:var(--muted); font-size:0.85rem;">👆 Tepeden tırnağa 38 anatomik noktaya dokunarak incele veya üstteki butonlarla katmanları aç/kapat.</p>`;
         } else {
-            pinAnswered = false;
-            currentPinTarget = activePts[Math.floor(Math.random() * activePts.length)];
-            layer.innerHTML = activePts.map(p => p.id === currentPinTarget.id ? `<circle cx="${p.x}" cy="${p.y}" r="8.5" class="pin-target"/>` : `<circle cx="${p.x}" cy="${p.y}" r="4" fill="#38bdf8" opacity="0.45"/>`).join('');
+            pinAnswered = false; currentPinTarget = pinPoints[Math.floor(Math.random() * pinPoints.length)];
+            layer.innerHTML = pinPoints.map(p => p.id === currentPinTarget.id ? `<circle cx="${p.x}" cy="${p.y}" r="7.5" class="pin-target"/>` : `<circle cx="${p.x}" cy="${p.y}" r="2.8" fill="#38bdf8" opacity="0.35"/>`).join('');
             const wrong = pinPoints.filter(p => p.id !== currentPinTarget.id).sort(() => Math.random() - 0.5).slice(0, 3);
             const opts = [...wrong, currentPinTarget].sort(() => Math.random() - 0.5);
-            area.innerHTML = `<div style="font-size:0.84rem; color:var(--warn); margin-bottom:6px; font-weight:bold;">Doğru: ${pinCorrect} | Yanlış: ${pinWrong}</div><div style="font-size:1rem; margin-bottom:10px; font-weight:bold;">🎯 Atlas üzerinde yanıp sönen yapı (${currentPinTarget.type}) hangisidir?</div>${opts.map(o => `<button class="option-btn" onclick="checkPinAnswer(${o.id}, this)">${o.name}</button>`).join('')}<button class="btn" id="nextPinBtn" style="display:none; margin-top:8px;" onclick="renderPins()">Sonraki İşaret ➡️</button>`;
+            area.innerHTML = `<div style="font-size:0.82rem; color:var(--warn); margin-bottom:5px; font-weight:bold;">Doğru: ${pinCorrect} | Yanlış: ${pinWrong}</div><div style="font-size:0.98rem; margin-bottom:9px; font-weight:bold;">🎯 Atlas üzerinde yanıp sönen yapı (${currentPinTarget.type}) hangisidir?</div>${opts.map(o => `<button class="option-btn" onclick="checkPinAnswer(${o.id}, this)">${o.name}</button>`).join('')}<button class="btn" id="nextPinBtn" style="display:none; margin-top:6px;" onclick="renderPins()">Sonraki İşaret ➡️</button>`;
         }
     }
     function inspectPin(id) { const p = pinPoints.find(i => i.id === id); document.getElementById('pinInteractionArea').innerHTML = `<div class="item-card" style="text-align:left;"><h3>#${p.id} ${p.name} <span class="tag">${p.type}</span></h3><p>${p.desc}</p></div>`; }
@@ -293,42 +293,73 @@
         { name: "Arter (Atardamar) / Ven (Toplardamar)", cat: "Dolaşım", desc: "Arterler kanı kalpten dokulara taşır (kırmızı); Venler kanı kalbe geri getirir (mavi)." }
     ];
     const muscles = pinPoints.map(p => ({ name: p.name, region: p.type, action: p.desc }));
-    function renderTerms(data) { document.getElementById('termList').innerHTML = data.map(t => `<div class="item-card"><h3>${t.name} <span class="tag">${t.cat}</span></h3><p>${t.desc}</p></div>`).join(''); }
-    function filterTerms() { const q = document.getElementById('termSearch').value.toLowerCase(); renderTerms(terms.filter(t => t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q))); }
-    function renderMuscles(data) { document.getElementById('muscleList').innerHTML = data.map(m => `<div class="item-card"><h3>${m.name} <span class="tag">${m.region}</span></h3><p>${m.action}</p></div>`).join(''); }
-    function filterMuscles() { const q = document.getElementById('searchInput').value.toLowerCase(); renderMuscles(muscles.filter(m => m.name.toLowerCase().includes(q) || m.action.toLowerCase().includes(q))); }
-    const allCards = [...terms.map(t => ({ front: t.name, sub: t.cat, back: t.desc })), ...muscles.map(m => ({ front: m.name, sub: m.region, back: m.action }))];
-    let currentCard = 0, isFlipped = false;
-    function updateCard() { const c = allCards[currentCard]; document.getElementById('fc-title').innerText = c.front; document.getElementById('fc-desc').innerText = isFlipped ? c.back : `[${c.sub}] - Cevabı görmek için dokun`; }
-    function flipCard() { isFlipped = !isFlipped; updateCard(); }
-    function nextCard() { currentCard = (currentCard + 1) % allCards.length; isFlipped = false; updateCard(); }
-    function prevCard() { currentCard = (currentCard - 1 + allCards.length) % allCards.length; isFlipped = false; updateCard(); }
-    let quizPool = [], currentQ = null, qIndex = 0, correctCount = 0, wrongCount = 0, answered = false;
-    function buildQuizPool() { quizPool = [...terms.map(t => ({ name: t.name, desc: t.desc, type: t.cat })), ...muscles.map(m => ({ name: m.name, desc: m.action, type: m.region }))].sort(() => Math.random() - 0.5); }
-    function loadQuestion() {
-        if (quizPool.length === 0 || qIndex >= quizPool.length) { buildQuizPool(); qIndex = 0; }
-        answered = false; document.getElementById('nextQBtn').style.display = 'none';
-        const target = quizPool[qIndex], allItems = [...terms, ...muscles];
-        const wrongOptions = allItems.filter(i => i.name !== target.name).sort(() => Math.random() - 0.5).slice(0, 3).map(i => i.name);
-        const options = [...wrongOptions, target.name].sort(() => Math.random() - 0.5);
-        currentQ = { q: `[${target.type}] Hangisinin açıklamasıdır?\n"${target.desc}"`, options: options, ans: options.indexOf(target.name) };
-        document.getElementById('q-progress').innerText = `Soru: ${qIndex + 1} / ${quizPool.length}`;
-        document.getElementById('quizQuestion').innerText = currentQ.q;
-        document.getElementById('quizOptions').innerHTML = currentQ.options.map((opt, idx) => `<button class="option-btn" onclick="checkAnswer(${idx}, this)">${opt}</button>`).join('');
+        { id: 5, x: 152, y: 68, name: "Arteria Carotis (Şah Damarı)", type: "Damar", desc: "Kalpten çıkan oksijenli kanı beyne taşıyan ana boyun atardamarı." },
+        { id: 6, x: 168, y: 70, name: "Vena Jugularis", type: "Damar", desc: "Baş ve boyun bölgesindeki kanı kalbe geri döndüren ana toplardamar." },
+        { id: 7, x: 125, y: 82, name: "Clavicula (Köprücük Kemiği)", type: "İskelet", desc: "Üst ekstremiteyi gövdeye bağlayan ve en sık kırılan S şeklindeki kemik." },
+        { id: 8, x: 160, y: 92, name: "Manubrium Sterni (Göğüs Kemiği Üstü)", type: "İskelet", desc: "Sternumun üst parçası; köprücük kemiği ve 1. kaburga buraya bağlanır." },
+        { id: 9, x: 112, y: 102, name: "Deltoideus (Omuz Kası)", type: "Kas", desc: "Omuza şeklini veren 3 parçalı kastır; kola abduksiyon yaptırır." },
+        { id: 10, x: 132, y: 108, name: "Pectoralis Major (Göğüs Kası)", type: "Kas", desc: "Kola adduksiyon, iç rotasyon ve fleksiyon yaptıran büyük göğüs kası." },
+        { id: 11, x: 170, y: 114, name: "Cor (Kalp) & Arcus Aortae", type: "Organ/Damar", desc: "Vücuda kan pompalayan kaslı organ ve en büyük ana atardamar kemeri." },
+        { id: 12, x: 185, y: 118, name: "Pulmo (Akciğerler)", type: "Organ", desc: "Göğüs kafesi içinde gaz değişimini (O2-CO2) sağlayan temel solunum organı." },
+        { id: 13, x: 198, y: 126, name: "Costae (Kaburgalar)", type: "İskelet", desc: "12 çift kemikten oluşan ve göğüs boşluğu organlarını koruyan kafes." },
+        { id: 14, x: 96, y: 125, name: "Humerus & Arteria Brachialis", type: "İskelet/Damar", desc: "Üst kol kemiği ve tansiyon ölçümünde kullanılan ana kol atardamarı." },
+        { id: 15, x: 86, y: 138, name: "Biceps Brachii (Pazu Kası)", type: "Kas", desc: "Ön kola fleksiyon ve supinasyon yaptıran iki başlı ön kol kası." },
+        { id: 16, x: 228, y: 115, name: "Plexus Brachialis (Kol Sinir Ağı)", type: "Sinir", desc: "Boyun omurlarından çıkıp omuz, kol ve ele giden ana sinir demeti." },
+        { id: 17, x: 146, y: 148, name: "Hepar (Karaciğer)", type: "Organ", desc: "Vücudun en büyük iç organı; glikojen depolama ve metabolizma merkezi." },
+        { id: 18, x: 174, y: 154, name: "Gaster (Mide)", type: "Organ", desc: "Diyaframın altında yer alan ve besinlerin mekanik/kimyasal sindirimini yapan organ." },
+        { id: 19, x: 160, y: 162, name: "Columna Vertebralis (Omurga)", type: "İskelet/Sinir", desc: "33-34 omurdan oluşan ve içinden omurilik (Medulla Spinalis) geçen ana eksen." },
+        { id: 20, x: 143, y: 168, name: "Ren (Böbrekler)", type: "Organ", desc: "Kanı süzerek sıvı-elektrolit dengesini ve idrar üretimini sağlayan organ." },
+        { id: 21, x: 74, y: 198, name: "Radius & Arteria Radialis", type: "İskelet/Damar", desc: "Ön kolun dış yan kemiği ve bilekten nabız alınan ana atardamar." },
+        { id: 22, x: 242, y: 198, name: "Ulna (Dirsek Kemiği)", type: "İskelet", desc: "Ön kolun iç yanında (serçe parmak tarafında) bulunan uzun kemik." },
+        { id: 23, x: 160, y: 190, name: "İntestinum (İnce & Kalın Bağırsaklar)", type: "Organ", desc: "Karın boşluğunda besin ve su emilimini gerçekleştiren sindirim kanalı." },
+        { id: 24, x: 136, y: 216, name: "Pelvis / Os Coxae (Leğen Kemiği)", type: "İskelet", desc: "İlium, İschium ve Pubis kemiklerinin birleşmesiyle oluşan kalça çatısı." },
+        { id: 25, x: 56, y: 254, name: "Metacarpals & Phalanges (El Kemikleri)", type: "İskelet", desc: "El tarak kemikleri ve el parmak kemikleri." },
+        { id: 26, x: 264, y: 254, name: "Nervus Medianus & Ulnaris", type: "Sinir", desc: "El parmaklarının hareketini ve duyusunu sağlayan uç sinir dalları." },
+        { id: 27, x: 129, y: 270, name: "Arteria Femoralis", type: "Damar", desc: "Kasık bölgesinden uyluğa inen bacağın en büyük ana atardamarı." },
+        { id: 28, x: 118, y: 280, name: "Quadriceps Femoris", type: "Kas", desc: "Diz eklemine ekstansiyon yaptıran 4 başlı ön uyluk kas grubu." },
+        { id: 29, x: 191, y: 280, name: "Femur (Uyluk Kemiği)", type: "İskelet", desc: "İnsan vücudunun en uzun, en ağır ve en dayanıklı kemiği." },
+        { id: 30, x: 185, y: 295, name: "Nervus Ischiadicus (Siyatik Siniri)", type: "Sinir", desc: "İnsan vücudunun en kalın ve en uzun sinir hattı." },
+        { id: 31, x: 128, y: 336, name: "Patella (Diz Kapağı)", type: "İskelet", desc: "Diz eklemini koruyan en büyük susamsı (sesamoid) kemik." },
+        { id: 32, x: 192, y: 338, name: "Articulatio Genus (Diz Eklemi)", type: "İskelet", desc: "Femur, Tibia ve Patella arasında yer alan vücudun en büyük eklemi." },
+        { id: 33, x: 128, y: 385, name: "Tibia (Kaval Kemiği)", type: "İskelet", desc: "Alt bacağın iç yanında bulunan ana yük taşıyıcı kemik." },
+        { id: 34, x: 117, y: 388, name: "Fibula (Kamış Kemiği)", type: "İskelet", desc: "Alt bacağın dış yanında yer alan ince destek ve kas tutunma kemiği." },
+        { id: 35, x: 190, y: 395, name: "Vena Saphena Magna", type: "Damar", desc: "Ayaktan kasığa kadar uzanan vücudun en uzun yüzeysel toplardamarı." },
+        { id: 36, x: 205, y: 395, name: "Tibialis Anterior", type: "Kas", desc: "Ayak bileğine dorsifleksiyon (ayağı yukarı çekme) yaptıran ön bacak kası." },
+        { id: 37, x: 128, y: 444, name: "Tarsals & Calcaneus (Ayak Bileği)", type: "İskelet", desc: "Ayak bileği kemikleri ve Aşil tendonunun bağlandığı topuk kemiği." },
+        { id: 38, x: 118, y: 462, name: "Metatarsals & Phalanges (Ayak Parmakları)", type: "İskelet", desc: "Yürüme ve sıçramada denge sağlayan ayak tarak ve parmak kemikleri." }
+    ];
+    function toggleLayer(layerId, btn) { const el = document.getElementById(layerId); const isHidden = el.style.display === 'none'; el.style.display = isHidden ? 'inline' : 'none'; btn.classList.toggle('on', isHidden); }
+    let pinMode = 'quiz', currentPinTarget = null, pinAnswered = false, pinCorrect = 0, pinWrong = 0;
+    function setPinMode(mode) { pinMode = mode; document.getElementById('modeQuizBtn').classList.toggle('active', mode === 'quiz'); document.getElementById('modeExploreBtn').classList.toggle('active', mode === 'explore'); renderPins(); }
+    function renderPins() {
+        const layer = document.getElementById('pinLayer'), area = document.getElementById('pinInteractionArea');
+        if (pinMode === 'explore') {
+            layer.innerHTML = pinPoints.map(p => `<g class="pin-dot" onclick="inspectPin(${p.id})"><circle cx="${p.x}" cy="${p.y}" r="6.5" fill="#38bdf8" stroke="#060911" stroke-width="1.5"/><text x="${p.x}" y="${p.y + 2.8}" text-anchor="middle" fill="#060911" font-size="7.5" font-weight="bold">${p.id}</text></g>`).join('');
+            area.innerHTML = `<p style="color:var(--muted); font-size:0.85rem;">👆 Tepeden tırnağa 38 anatomik noktaya dokunarak incele veya üstteki butonlarla katmanları aç/kapat.</p>`;
+        } else {
+            pinAnswered = false; currentPinTarget = pinPoints[Math.floor(Math.random() * pinPoints.length)];
+            layer.innerHTML = pinPoints.map(p => p.id === currentPinTarget.id ? `<circle cx="${p.x}" cy="${p.y}" r="7.5" class="pin-target"/>` : `<circle cx="${p.x}" cy="${p.y}" r="2.8" fill="#38bdf8" opacity="0.35"/>`).join('');
+            const wrong = pinPoints.filter(p => p.id !== currentPinTarget.id).sort(() => Math.random() - 0.5).slice(0, 3);
+            const opts = [...wrong, currentPinTarget].sort(() => Math.random() - 0.5);
+            area.innerHTML = `<div style="font-size:0.82rem; color:var(--warn); margin-bottom:5px; font-weight:bold;">Doğru: ${pinCorrect} | Yanlış: ${pinWrong}</div><div style="font-size:0.98rem; margin-bottom:9px; font-weight:bold;">🎯 Atlas üzerinde yanıp sönen yapı (${currentPinTarget.type}) hangisidir?</div>${opts.map(o => `<button class="option-btn" onclick="checkPinAnswer(${o.id}, this)">${o.name}</button>`).join('')}<button class="btn" id="nextPinBtn" style="display:none; margin-top:6px;" onclick="renderPins()">Sonraki İşaret ➡️</button>`;
+        }
     }
-    function checkAnswer(selected, btn) {
-        if (answered) return; answered = true;
-        const buttons = document.querySelectorAll('#quizOptions .option-btn');
-        if (selected === currentQ.ans) { btn.classList.add('correct'); correctCount++; }
-        else { btn.classList.add('wrong'); buttons[currentQ.ans].classList.add('correct'); wrongCount++; }
-        document.getElementById('q-score').innerText = `Doğru: ${correctCount} | Yanlış: ${wrongCount}`;
-        qIndex++; document.getElementById('nextQBtn').style.display = 'inline-block';
+    function inspectPin(id) { const p = pinPoints.find(i => i.id === id); document.getElementById('pinInteractionArea').innerHTML = `<div class="item-card" style="text-align:left;"><h3>#${p.id} ${p.name} <span class="tag">${p.type}</span></h3><p>${p.desc}</p></div>`; }
+    function checkPinAnswer(selectedId, btn) {
+        if (pinAnswered) return; pinAnswered = true;
+        const buttons = document.querySelectorAll('#pinInteractionArea .option-btn');
+        if (selectedId === currentPinTarget.id) { btn.classList.add('correct'); pinCorrect++; }
+        else { btn.classList.add('wrong'); buttons.forEach(b => { if (b.innerText === currentPinTarget.name) b.classList.add('correct'); }); pinWrong++; }
+        document.getElementById('nextPinBtn').style.display = 'inline-block';
     }
-    function loadNotes() { const notes = JSON.parse(localStorage.getItem('anatomiNotlar') || '[]'); document.getElementById('noteList').innerHTML = notes.map((n, i) => `<div class="note-item"><span>${n}</span><button class="del-btn" onclick="deleteNote(${i})">Sil</button></div>`).join(''); }
-    function addNote() { const input = document.getElementById('noteInput'); if (!input.value.trim()) return; const notes = JSON.parse(localStorage.getItem('anatomiNotlar') || '[]'); notes.push(input.value.trim()); localStorage.setItem('anatomiNotlar', JSON.stringify(notes)); input.value = ''; loadNotes(); }
-    function deleteNote(i) { const notes = JSON.parse(localStorage.getItem('anatomiNotlar') || '[]'); notes.splice(i, 1); localStorage.setItem('anatomiNotlar', JSON.stringify(notes)); loadNotes(); }
-    function showTab(tabId, btn) { document.querySelectorAll('.section').forEach(s => s.classList.remove('active')); document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active')); document.getElementById(tabId).classList.add('active'); btn.classList.add('active'); }
-    renderPins(); renderTerms(terms); renderMuscles(muscles); updateCard(); loadQuestion(); loadNotes();
-</script>
-</body>
-</html>
+    const terms = [
+        { name: "Anterior / Posterior", cat: "Yön Terimi", desc: "Anterior: Vücudun ön tarafı. Posterior: Vücudun arka tarafı." },
+        { name: "Superior / Inferior", cat: "Yön Terimi", desc: "Superior: Üstte, başa yakın. Inferior: Altta, ayaklara yakın." },
+        { name: "Medial / Lateral", cat: "Yön Terimi", desc: "Medial: Orta hatta yakın (iç yan). Lateral: Orta hattan uzak (dış yan)." },
+        { name: "Proksimal / Distal", cat: "Yön Terimi", desc: "Proksimal: Gövdeye yakın. Distal: Gövdeden uzak." },
+        { name: "Fleksiyon / Ekstansiyon", cat: "Eklem Hareketi", desc: "Fleksiyon: Eklem açısının daralması. Ekstansiyon: Açının genişlemesi." },
+        { name: "Abduksiyon / Adduksiyon", cat: "Eklem Hareketi", desc: "Abduksiyon: Orta hattan uzaklaşma. Adduksiyon: Orta hatta yaklaşma." },
+        { name: "Supinasyon / Pronasyon", cat: "Ön Kol Hareketi", desc: "Supinasyon: Avuç içi yukarı. Pronasyon: Avuç içi aşağı." },
+        { name: "Arter (Atardamar) / Ven (Toplardamar)", cat: "Dolaşım", desc: "Arterler kanı kalpten dokulara taşır (kırmızı); Venler kanı kalbe geri getirir (mavi)." }
+    ];
+    const muscles = pinPoints.map(p => ({ name: p.name, region: p.type, action: p.desc }));
